@@ -37,7 +37,10 @@ Priorities: correctness first, then usability, then speed.
 - Conversion is stored as a fraction 0–1. Composition is in mole fractions.
 - Type-annotate all functions
 - One commit per logical change; the message says why
-- Add dependencies with `pixi add --pypi <package>` so they go in pyproject.toml
+- Add dependencies with `pixi add --pypi <package>` so they go in pyproject.toml.
+  Exception: botorch comes from conda-forge (`pixi add`), because PyPI has no
+  PyTorch for Intel Macs; it is also listed in `[project]`. Use matplotlib-base,
+  not matplotlib, which would pull in a second, untyped PySide6.
 
 ## Never
 - Tune a constant or tolerance to make a test pass. Stop and report the discrepancy.

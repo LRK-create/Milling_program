@@ -10,16 +10,16 @@ the ball-to-powder ratio and jar filling. After each experiment you record the
 milling speed, milling time and conversion, and the program suggests the speed
 and time to try next by Bayesian optimisation.
 
-> **Status: early development.** The spec, the mill and jar catalogue, the
-> weighing calculation and the ball-to-powder and jar-filling calculations are
-> done. The PubChem lookup, project files, optimiser and GUI are not written
-> yet.
+> **Status: first working version.** Everything in the spec is implemented and
+> tested, but the program has not yet been used on real experiments.
 
-## What it will do
+## What it does
 
 - **Projects**, saved as JSON files.
 - **Chemicals** looked up in [PubChem](https://pubchem.ncbi.nlm.nih.gov) by
   CAS number: name, formula, molar mass and, where available, density.
+  PubChem often has several compounds for one CAS number, so you pick the
+  right one by its formula.
 - **Weighing**: the mass of each precursor from the target composition in mole
   fractions and the final batch mass.
 - **Milling setup**: planetary mills and jars from Retsch and Fritsch, with ball
@@ -64,12 +64,19 @@ read reliably is left out, and the program asks you for it when it needs it.
    pixi run docs
    ```
 
-There is no GUI to launch yet.
+3. Start the app:
+
+   ```bash
+   pixi run app
+   ```
+
+   To open a saved project straight away: `pixi run app path/to/project.json`.
 
 ## Development
 
 | Command | What it does |
 |---|---|
+| `pixi run app` | Starts the desktop app |
 | `pixi run test` | Runs the tests ([pytest](https://docs.pytest.org) + [hypothesis](https://hypothesis.readthedocs.io)) |
 | `pixi run lint` | Checks for common mistakes and formatting ([ruff](https://docs.astral.sh/ruff)) |
 | `pixi run format` | Fixes what ruff can fix, and formats the code |
@@ -99,7 +106,7 @@ pixi add --pypi --feature dev pytest-cov    # a development tool
 ```
 pyproject.toml   package metadata, pixi environment and tasks, tool configuration
 CLAUDE.md        instructions Claude Code reads at the start of every session
-src/milling_doe/ the package; data/ holds the mill and jar catalogue
+src/milling_doe/ the package; data/ holds the mill and jar catalogue, gui/ the app
 tests/           pytest tests
 docs/            Quarto site: spec.qmd, and validation documents in validation/
 ```

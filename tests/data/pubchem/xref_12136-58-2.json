@@ -1,0 +1,30 @@
+{
+  "PropertyTable": {
+    "Properties": [
+      {
+        "CID": 64734,
+        "MolecularFormula": "HLi2S+",
+        "MolecularWeight": "47.0",
+        "Title": "Lithium sulfide (Li2S)"
+      },
+      {
+        "CID": 10290727,
+        "MolecularFormula": "Li2S",
+        "MolecularWeight": "46.0",
+        "Title": "Dilithium Sulfide"
+      },
+      {
+        "CID": 25199591,
+        "MolecularFormula": "HLi2S+",
+        "MolecularWeight": "47.0",
+        "Title": "Dilithium;sulfanide"
+      },
+      {
+        "CID": 101946394,
+        "MolecularFormula": "H2Li2S",
+        "MolecularWeight": "48.0",
+        "Title": "Thiobislithium"
+      }
+    ]
+  }
+}

@@ -1,0 +1,93 @@
+---
+title: "Validation: Bayesian optimiser"
+---
+
+`suggest_next` proposes the next milling speed and time (see the
+[spec](../spec.qmd)). There is no reference value to compare a suggestion
+with, so this document checks the optimiser on a made-up milling response
+whose best point is known, against random search with the same number of
+experiments.
+
+The made-up response: conversion grows with milling energy, roughly speed²
+× time, and the product decomposes at high speed and long times, so the best
+conditions lie inside the search space, not at its edge. It stands in for a
+real material only to test the optimiser.
+
+```{python}
+import math
+
+import numpy as np
+
+from milling_doe.optimiser import N_START, Observation, suggest_next
+
+RPM = 2 * math.pi / 60
+SPEEDS = (100 * RPM, 650 * RPM)
+MAX_TIME = 4 * 3600.0
+N_EXPERIMENTS = 12
+
+
+def conversion(speed: float, time: float) -> float:
+    w = (speed - SPEEDS[0]) / (SPEEDS[1] - SPEEDS[0])
+    x = time / MAX_TIME
+    return (1 - math.exp(-6 * (0.2 + w) ** 2 * x)) * math.exp(-1.5 * w**3 * x)
+
+
+grid = np.linspace(0, 1, 401)
+best_possible = max(
+    conversion(SPEEDS[0] + a * (SPEEDS[1] - SPEEDS[0]), b * MAX_TIME)
+    for a in grid for b in grid
+)
+print(f"best possible conversion: {best_possible:.3f}")
+```
+
+## One optimisation run
+
+```{python}
+observations: list[Observation] = []
+print(" run  speed (rpm)  time (min)  conversion  predicted")
+for run in range(N_EXPERIMENTS):
+    s = suggest_next(observations, SPEEDS, MAX_TIME)
+    c = conversion(s.speed, s.time)
+    observations.append(Observation(s.speed, s.time, c))
+    predicted = "  start" if s.predicted_conversion is None else (
+        f"{s.predicted_conversion:9.3f}")
+    print(f"{run + 1:4d} {s.speed / RPM:12.0f} {s.time / 60:11.0f} {c:11.3f} "
+          f"{predicted}")
+    assert SPEEDS[0] <= s.speed <= SPEEDS[1] and 0 < s.time <= MAX_TIME
+
+best = max(o.conversion for o in observations)
+start_best = max(o.conversion for o in observations[:N_START])
+print(f"\nbest after the {N_START} starting experiments: {start_best:.3f}")
+print(f"best after {N_EXPERIMENTS} experiments: {best:.3f} "
+      f"({best / best_possible:.0%} of the best possible)")
+assert best > start_best
+```
+
+## Against random search
+
+The same budget of 12 experiments, spent on random points instead, over
+five different random seeds for both methods.
+
+```{python}
+bo, random_search = [], []
+for seed in range(5):
+    obs: list[Observation] = []
+    for _ in range(N_EXPERIMENTS):
+        s = suggest_next(obs, SPEEDS, MAX_TIME, seed=seed)
+        obs.append(Observation(s.speed, s.time, conversion(s.speed, s.time)))
+    bo.append(max(o.conversion for o in obs))
+
+    rng = np.random.default_rng(seed)
+    points = rng.uniform(size=(N_EXPERIMENTS, 2))
+    random_search.append(max(
+        conversion(SPEEDS[0] + a * (SPEEDS[1] - SPEEDS[0]), b * MAX_TIME)
+        for a, b in points
+    ))
+
+print("seed   Bayesian   random")
+for seed, (b, r) in enumerate(zip(bo, random_search, strict=True)):
+    print(f"{seed:4d} {b:10.3f} {r:8.3f}")
+print(f"mean {np.mean(bo):10.3f} {np.mean(random_search):8.3f}"
+      f"   (best possible {best_possible:.3f})")
+assert np.mean(bo) > np.mean(random_search)
+```

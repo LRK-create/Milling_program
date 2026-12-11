@@ -4,10 +4,13 @@ version = "0.1.0"
 description = "Plan ball-milling experiments and optimise milling speed and time by Bayesian optimisation."
 readme = "README.md"
 requires-python = ">= 3.12"
-dependencies = ["numpy"]
+dependencies = ["numpy", "botorch", "pyside6"]
+
+[project.scripts]
+milling-doe = "milling_doe.gui.app:main"
 
 [dependency-groups]
-dev = ["pytest", "hypothesis", "ruff", "mypy"]
+dev = ["pytest", "hypothesis", "ruff", "mypy", "pytest-qt>=4.5.0,<5"]
 
 [build-system]
 requires = ["uv_build>=0.8,<0.10"]
@@ -29,7 +32,8 @@ ipykernel = "*"
 nbformat = "*"
 nbclient = "*"
 pyyaml = "*"
-matplotlib = "*"
+matplotlib-base = "*"
+botorch = ">=0.18.1,<0.19"
 
 [tool.pixi.pypi-dependencies]
 milling-doe = { path = ".", editable = true }
@@ -56,6 +60,10 @@ description = "Check type annotations"
 [tool.pixi.tasks.check]
 depends-on = ["lint", "typecheck", "test"]
 description = "Everything that must pass before a change is done"
+
+[tool.pixi.tasks.app]
+cmd = "python -m milling_doe.gui"
+description = "Start the desktop app"
 
 [tool.pixi.tasks.docs]
 cmd = "quarto render docs"
@@ -98,3 +106,9 @@ select = ["E", "F", "I", "B", "UP", "NPY"]
 [tool.mypy]
 files = ["src", "tests"]
 strict = true
+
+# gpytorch (used through BoTorch) ships no type information, so mypy cannot
+# check calls into it; everything else stays strict.
+[[tool.mypy.overrides]]
+module = ["gpytorch", "gpytorch.*"]
+ignore_missing_imports = true
