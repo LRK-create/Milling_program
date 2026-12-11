@@ -256,7 +256,13 @@ The window has three tabs:
   supplier offers it.
 - **Experiments**: the recorded experiments, a form to record one, and
   "Suggest Next Experiment". "Use Suggestion" copies the suggestion into the
-  form, where the user can still change it before recording.
+  form, where the user can still change it before recording. Beside them, two
+  maps over speed and time show the model once 2 experiments are recorded:
+  predicted conversion (0–100 %) and its uncertainty (one standard
+  deviation). Both mark the experiments and the current suggestion; a
+  suggestion is no longer drawn once the experiments or setup change.
+  Hovering shows the values under the cursor. The maps are the model the
+  suggestion comes from, evaluated on a 41 × 41 grid.
 
 Start it with `pixi run app`, or `python -m milling_doe.gui`, optionally with a
 project file to open.

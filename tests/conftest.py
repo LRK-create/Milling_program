@@ -5,6 +5,8 @@ import os
 import re
 from pathlib import Path
 
+# Before any Qt import: see milling_doe/gui/__init__.py (FreeType on Linux).
+import matplotlib.ft2font  # noqa: F401  (imported for its side effect)
 import pytest
 from PySide6.QtCore import QLocale
 

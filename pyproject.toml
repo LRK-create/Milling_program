@@ -106,6 +106,9 @@ select = ["E", "F", "I", "B", "UP", "NPY"]
 [tool.mypy]
 files = ["src", "tests"]
 strict = true
+# matplotlib's Qt canvas (used for the model maps) has no type annotations;
+# allow calls into it, and nothing else, without them.
+untyped_calls_exclude = ["matplotlib.backends"]
 
 # gpytorch (used through BoTorch) ships no type information, so mypy cannot
 # check calls into it; everything else stays strict.

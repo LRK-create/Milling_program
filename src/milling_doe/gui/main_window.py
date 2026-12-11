@@ -26,6 +26,7 @@ from PySide6.QtWidgets import (
     QMessageBox,
     QPushButton,
     QSpinBox,
+    QSplitter,
     QTableWidget,
     QTableWidgetItem,
     QTabWidget,
@@ -37,6 +38,7 @@ from milling_doe.ball_to_powder import OverfilledJarError
 from milling_doe.catalogue import Catalogue, Jar, Mill, load_catalogue
 from milling_doe.composition import FormulaError
 from milling_doe.gui.chemical_dialog import ChemicalDialog
+from milling_doe.gui.model_plot import ModelPlot
 from milling_doe.gui.units import (
     G_PER_CM3,
     G_PER_MOL,
@@ -67,6 +69,7 @@ class MainWindow(QMainWindow):
         self.project = project if project is not None else Project("Untitled")
         self.path: Path | None = None
         self.suggestion: Suggestion | None = None
+        self._suggestion_key: object = None
         self._fetch = fetch
         self._catalogue = catalogue if catalogue is not None else load_catalogue()
         self._loading = False
@@ -78,7 +81,7 @@ class MainWindow(QMainWindow):
         self.tabs.addTab(self._experiments_tab(), "Experiments")
         self.setCentralWidget(self.tabs)
         self._menus()
-        self.resize(900, 620)
+        self.resize(1200, 720)
         self.show_project()
 
     # ── Menus and files ──────────────────────────────────────────────────
@@ -642,9 +645,9 @@ class MainWindow(QMainWindow):
         self.exp_table.setHorizontalHeaderLabels(
             ["Speed (rpm)", "Time (min)", "Conversion (%)", "Date", "Notes"]
         )
-        self.exp_table.horizontalHeader().setSectionResizeMode(
-            QHeaderView.ResizeMode.Stretch
-        )
+        header = self.exp_table.horizontalHeader()
+        header.setSectionResizeMode(QHeaderView.ResizeMode.ResizeToContents)
+        header.setStretchLastSection(True)
         self.exp_table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
         self.exp_table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
 
@@ -681,15 +684,47 @@ class MainWindow(QMainWindow):
         self.experiment_message = QLabel()
         self.experiment_message.setWordWrap(True)
 
-        tab = QWidget()
-        layout = QVBoxLayout(tab)
-        layout.addWidget(self.exp_table)
+        controls = QWidget()
+        layout = QVBoxLayout(controls)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.addWidget(self.exp_table, stretch=1)
         layout.addLayout(form)
         layout.addLayout(record_row)
         layout.addWidget(self.experiment_message)
         layout.addLayout(suggest_row)
         layout.addWidget(self.suggestion_label)
+
+        self.model_plot = ModelPlot()
+        splitter = QSplitter(Qt.Orientation.Horizontal)
+        splitter.setChildrenCollapsible(False)
+        splitter.addWidget(controls)
+        splitter.addWidget(self.model_plot)
+        splitter.setStretchFactor(1, 1)
+        splitter.setSizes([520, 680])
+        tab = QWidget()
+        QVBoxLayout(tab).addWidget(splitter)
         return tab
+
+    def _model_key(self) -> object:
+        setup = self.project.setup
+        return (
+            tuple((e.speed, e.time, e.conversion) for e in self.project.experiments),
+            None if setup is None else setup.speed_range,
+            self.project.max_time,
+        )
+
+    def _show_model(self) -> None:
+        setup = self.project.setup
+        current = self._suggestion_key == self._model_key()
+        self.model_plot.show_model(
+            [
+                Observation(e.speed, e.time, e.conversion)
+                for e in self.project.experiments
+            ],
+            None if setup is None else setup.speed_range,
+            self.project.max_time,
+            self.suggestion if current else None,
+        )
 
     def _fill_experiments_table(self) -> None:
         experiments = self.project.experiments
@@ -704,6 +739,7 @@ class MainWindow(QMainWindow):
             ]
             for col, text in enumerate(cells):
                 self.exp_table.setItem(row, col, QTableWidgetItem(text))
+        self._show_model()
 
     def record_experiment(self) -> None:
         try:
@@ -743,6 +779,8 @@ class MainWindow(QMainWindow):
             self.suggestion_label.setText(str(error).capitalize() + ".")
             return
         self.suggestion = s
+        self._suggestion_key = self._model_key()
+        self._show_model()
         text = f"Next: {_num(s.speed / RPM, 0)} rpm for {_num(s.time / MINUTE, 0)} min"
         if s.predicted_conversion is None or s.uncertainty is None:
             text += " (starting design: no prediction yet)."
@@ -814,7 +852,7 @@ def _num(value: float, decimals: int | None = None) -> str:
 
 
 def _pct(fraction: float, decimals: int = 1) -> str:
-    return f"{_num(fraction / PERCENT, decimals)} %"
+    return f"{_num(fraction / PERCENT, decimals)}\u00a0%"  # no break before %
 
 
 def _parse(text: str) -> float:
