@@ -1,0 +1,1487 @@
+{
+  "format_version": 1,
+  "description": "Planetary ball mills, grinding jars and ball materials from Retsch and Fritsch. Values are as the supplier states them, in the units named in each key; the loader converts to SI. Every entry names its sources by key in 'sources'. Only values read verbatim from the supplier pages are included; a value that could not be read reliably is null or left out.",
+  "retrieved": "2026-12-11",
+  "sources": {
+    "retsch-pm100": "https://www.retsch.com/products/milling/ball-mills/planetary-ball-mill-pm-100/",
+    "retsch-pm100-order": "https://www.retsch.com/products/milling/ball-mills/pm-100/order-data/",
+    "retsch-pm200": "https://www.retsch.com/products/milling/ball-mills/planetary-ball-mill-pm-200/",
+    "retsch-pm300": "https://www.retsch.com/products/milling/ball-mills/planetary-ball-mill-pm-300/",
+    "retsch-pm300-order": "https://www.retsch.com/products/milling/ball-mills/pm-300/order-data/",
+    "retsch-pm400": "https://www.retsch.com/products/milling/ball-mills/planetary-ball-mill-pm-400/",
+    "retsch-pm400-order": "https://www.retsch.com/products/milling/ball-mills/pm-400/order-data/",
+    "fritsch-p5-premium": "https://www.fritsch-international.com/sample-preparation/milling/planetary-mills/details/product/pulverisette-5-premium-line/technical-details/",
+    "fritsch-p5-premium-acc": "https://www.fritsch-international.com/sample-preparation/milling/planetary-mills/details/product/pulverisette-5-premium-line/accessories/",
+    "fritsch-p7-premium": "https://www.fritsch-international.com/sample-preparation/milling/planetary-mills/details/product/pulverisette-7-premium-line/technical-details/",
+    "fritsch-p7-premium-acc": "https://www.fritsch-international.com/sample-preparation/milling/planetary-mills/details/product/pulverisette-7-premium-line/accessories/",
+    "fritsch-p7-classic": "https://www.fritsch-international.com/sample-preparation/milling/planetary-mills/details/product/pulverisette-7-classic-line/technical-details/",
+    "fritsch-p7-classic-acc": "https://www.fritsch-international.com/sample-preparation/milling/planetary-mills/details/product/pulverisette-7-classic-line/accessories/",
+    "fritsch-p6-classic": "https://www.fritsch-international.com/sample-preparation/milling/planetary-mills/details/product/pulverisette-6-classic-line/technical-details/",
+    "fritsch-p6-classic-acc": "https://www.fritsch-international.com/sample-preparation/milling/planetary-mills/details/product/pulverisette-6-classic-line/accessories/",
+    "fritsch-p54-classic": "https://www.fritsch-international.com/sample-preparation/milling/planetary-mills/details/product/pulverisette-54-classic-line/technical-details/",
+    "fritsch-p54-classic-acc": "https://www.fritsch-international.com/sample-preparation/milling/planetary-mills/details/product/pulverisette-54-classic-line/accessories/",
+    "fritsch-p52-classic": "https://www.fritsch-international.com/sample-preparation/milling/planetary-mills/details/product/pulverisette-52-classic-line/technical-details/",
+    "fritsch-p52-classic-acc": "https://www.fritsch-international.com/sample-preparation/milling/planetary-mills/details/product/pulverisette-52-classic-line/accessories/"
+  },
+  "ball_materials": [
+    {
+      "supplier": "Retsch",
+      "material": "hardened_steel",
+      "density_g_per_cm3": 7.8,
+      "sources": [
+        "retsch-pm100-order"
+      ]
+    },
+    {
+      "supplier": "Retsch",
+      "material": "stainless_steel",
+      "density_g_per_cm3": 7.7,
+      "sources": [
+        "retsch-pm100-order"
+      ]
+    },
+    {
+      "supplier": "Retsch",
+      "material": "tungsten_carbide",
+      "density_g_per_cm3": 14.8,
+      "sources": [
+        "retsch-pm100-order"
+      ]
+    },
+    {
+      "supplier": "Retsch",
+      "material": "agate",
+      "density_g_per_cm3": 2.6,
+      "sources": [
+        "retsch-pm100-order"
+      ]
+    },
+    {
+      "supplier": "Retsch",
+      "material": "sintered_alumina",
+      "density_g_per_cm3": 3.8,
+      "sources": [
+        "retsch-pm100-order"
+      ]
+    },
+    {
+      "supplier": "Retsch",
+      "material": "silicon_nitride",
+      "density_g_per_cm3": 3.6,
+      "sources": [
+        "retsch-pm100-order"
+      ]
+    },
+    {
+      "supplier": "Retsch",
+      "material": "zirconia",
+      "density_g_per_cm3": 6.05,
+      "sources": [
+        "retsch-pm100-order"
+      ]
+    },
+    {
+      "supplier": "Fritsch",
+      "material": "agate",
+      "density_g_per_cm3": 2.65,
+      "sources": [
+        "fritsch-p6-classic-acc"
+      ]
+    },
+    {
+      "supplier": "Fritsch",
+      "material": "sintered_alumina",
+      "density_g_per_cm3": 3.8,
+      "sources": [
+        "fritsch-p6-classic-acc"
+      ]
+    },
+    {
+      "supplier": "Fritsch",
+      "material": "silicon_nitride",
+      "density_g_per_cm3": 3.25,
+      "sources": [
+        "fritsch-p6-classic-acc"
+      ]
+    },
+    {
+      "supplier": "Fritsch",
+      "material": "zirconia",
+      "density_g_per_cm3": 5.7,
+      "sources": [
+        "fritsch-p6-classic-acc"
+      ],
+      "notes": "Selection-aid table gives 5.7; a ball specification elsewhere gives 6.0 (summary only)."
+    },
+    {
+      "supplier": "Fritsch",
+      "material": "hardened_stainless_steel",
+      "density_g_per_cm3": 7.7,
+      "sources": [
+        "fritsch-p6-classic-acc"
+      ]
+    },
+    {
+      "supplier": "Fritsch",
+      "material": "tungsten_carbide",
+      "density_g_per_cm3": 14.3,
+      "sources": [
+        "fritsch-p6-classic-acc"
+      ],
+      "notes": "One bowl page gives 14.50."
+    }
+  ],
+  "mills": [
+    {
+      "id": "retsch-pm100",
+      "supplier": "Retsch",
+      "model": "PM 100",
+      "order_number": "20.540.0001",
+      "speed_ratio": -2.0,
+      "sun_speed_rpm": [
+        100,
+        650
+      ],
+      "grinding_stations": 1,
+      "effective_diameter_mm": null,
+      "max_feed_size_mm": 10,
+      "jar_line": "retsch-easyfit",
+      "jar_volumes_ml": [
+        12,
+        25,
+        50,
+        80,
+        125,
+        250,
+        500
+      ],
+      "sources": [
+        "retsch-pm100",
+        "retsch-pm100-order"
+      ],
+      "notes": "Max. 1 x 220 ml per batch, or 2 x 20 ml with stacked 12-80 ml jars. Effective diameter left out: not read verbatim from the supplier page."
+    },
+    {
+      "id": "retsch-pm200",
+      "supplier": "Retsch",
+      "model": "PM 200",
+      "order_number": null,
+      "speed_ratio": -2.0,
+      "sun_speed_rpm": [
+        100,
+        650
+      ],
+      "grinding_stations": 2,
+      "effective_diameter_mm": 157,
+      "max_feed_size_mm": 4,
+      "jar_line": "retsch-easyfit",
+      "jar_volumes_ml": [
+        12,
+        25,
+        50,
+        80,
+        125
+      ],
+      "sources": [
+        "retsch-pm200"
+      ],
+      "notes": "Max. 2 x 50 ml per batch; 12 and 25 ml jars can be stacked."
+    },
+    {
+      "id": "retsch-pm300",
+      "supplier": "Retsch",
+      "model": "PM 300",
+      "order_number": null,
+      "speed_ratio": -2.0,
+      "sun_speed_rpm": [
+        50,
+        800
+      ],
+      "grinding_stations": 2,
+      "effective_diameter_mm": 180,
+      "max_feed_size_mm": 10,
+      "jar_line": "retsch-easyfit",
+      "jar_volumes_ml": [
+        12,
+        25,
+        50,
+        80,
+        125,
+        250,
+        500
+      ],
+      "sources": [
+        "retsch-pm300",
+        "retsch-pm300-order"
+      ],
+      "notes": "Max. 2 x 220 ml per batch; 12-80 ml jars can be stacked."
+    },
+    {
+      "id": "retsch-pm400",
+      "supplier": "Retsch",
+      "model": "PM 400",
+      "order_number": "20.535.0001",
+      "speed_ratio": -2.0,
+      "sun_speed_rpm": [
+        30,
+        400
+      ],
+      "grinding_stations": 4,
+      "effective_diameter_mm": 300,
+      "max_feed_size_mm": 10,
+      "jar_line": "retsch-easyfit",
+      "jar_volumes_ml": [
+        12,
+        25,
+        50,
+        80,
+        125,
+        250,
+        500
+      ],
+      "sources": [
+        "retsch-pm400",
+        "retsch-pm400-order"
+      ],
+      "notes": "Max. 4 x 220 ml, or 8 x 20 ml with stacked jars. Technical table says '4 / 2' stations, not explained; order data lists 4. The planetary overview page gives max. feed size <= 8 mm."
+    },
+    {
+      "id": "retsch-pm400-ma-2.5",
+      "supplier": "Retsch",
+      "model": "PM 400 MA (1:-2.5)",
+      "order_number": "20.535.0007",
+      "speed_ratio": -2.5,
+      "sun_speed_rpm": [
+        30,
+        400
+      ],
+      "grinding_stations": 4,
+      "effective_diameter_mm": 300,
+      "max_feed_size_mm": 10,
+      "jar_line": "retsch-easyfit",
+      "jar_volumes_ml": [
+        12,
+        25,
+        50,
+        80,
+        125,
+        250,
+        500
+      ],
+      "sources": [
+        "retsch-pm400",
+        "retsch-pm400-order"
+      ],
+      "notes": "Variant for mechanical alloying. Other values taken from the PM 400 technical table."
+    },
+    {
+      "id": "retsch-pm400-ma-3",
+      "supplier": "Retsch",
+      "model": "PM 400 MA (1:-3)",
+      "order_number": "20.535.0008",
+      "speed_ratio": -3.0,
+      "sun_speed_rpm": [
+        30,
+        400
+      ],
+      "grinding_stations": 4,
+      "effective_diameter_mm": 300,
+      "max_feed_size_mm": 10,
+      "jar_line": "retsch-easyfit",
+      "jar_volumes_ml": [
+        12,
+        25,
+        50,
+        80,
+        125,
+        250,
+        500
+      ],
+      "sources": [
+        "retsch-pm400",
+        "retsch-pm400-order"
+      ],
+      "notes": "Variant for mechanical alloying. Other values taken from the PM 400 technical table."
+    },
+    {
+      "id": "fritsch-p5-premium",
+      "supplier": "Fritsch",
+      "model": "PULVERISETTE 5 premium line",
+      "order_number": "05.7020.00",
+      "speed_ratio": -2.0,
+      "sun_speed_rpm": [
+        100,
+        800
+      ],
+      "grinding_stations": 2,
+      "effective_diameter_mm": 180,
+      "max_feed_size_mm": 10,
+      "jar_line": "fritsch-p5-premium",
+      "jar_volumes_ml": [
+        125,
+        150,
+        250,
+        420,
+        500
+      ],
+      "sources": [
+        "fritsch-p5-premium"
+      ],
+      "notes": "Sample quantity 15-450 ml (per instrument or per bowl not stated)."
+    },
+    {
+      "id": "fritsch-p7-premium",
+      "supplier": "Fritsch",
+      "model": "PULVERISETTE 7 premium line",
+      "order_number": "07.5000.00",
+      "speed_ratio": -2.0,
+      "sun_speed_rpm": [
+        150,
+        1100
+      ],
+      "grinding_stations": 2,
+      "effective_diameter_mm": 140,
+      "max_feed_size_mm": 5,
+      "jar_line": "fritsch-p7-premium",
+      "jar_volumes_ml": [
+        20,
+        45,
+        80
+      ],
+      "sources": [
+        "fritsch-p7-premium"
+      ],
+      "notes": "Sample quantity 1-60 ml (useful capacity up to 2 x 30 ml)."
+    },
+    {
+      "id": "fritsch-p7-classic",
+      "supplier": "Fritsch",
+      "model": "PULVERISETTE 7 classic line",
+      "order_number": "07.4000.00",
+      "speed_ratio": -2.0,
+      "sun_speed_rpm": [
+        100,
+        800
+      ],
+      "grinding_stations": 2,
+      "effective_diameter_mm": 140,
+      "max_feed_size_mm": 5,
+      "jar_line": "fritsch-classic",
+      "jar_volumes_ml": [
+        12,
+        45
+      ],
+      "sources": [
+        "fritsch-p7-classic"
+      ],
+      "notes": "Sample quantity 0.5-40 ml. A 45 ml polypropylene disposable bowl (50.7200.00) is also offered."
+    },
+    {
+      "id": "fritsch-p6-classic",
+      "supplier": "Fritsch",
+      "model": "PULVERISETTE 6 classic line",
+      "order_number": "06.2000.00",
+      "speed_ratio": -1.82,
+      "sun_speed_rpm": [
+        100,
+        650
+      ],
+      "grinding_stations": 1,
+      "effective_diameter_mm": 121.6,
+      "max_feed_size_mm": 10,
+      "jar_line": "fritsch-classic",
+      "jar_volumes_ml": [
+        12,
+        45,
+        80,
+        250,
+        500
+      ],
+      "sources": [
+        "fritsch-p6-classic"
+      ],
+      "notes": "Sample quantity 0.5-225 ml."
+    },
+    {
+      "id": "fritsch-p54-classic",
+      "supplier": "Fritsch",
+      "model": "PULVERISETTE 5/4 classic line",
+      "order_number": "05.5020.00",
+      "speed_ratio": -2.19,
+      "sun_speed_rpm": [
+        50,
+        400
+      ],
+      "grinding_stations": 4,
+      "effective_diameter_mm": 250,
+      "max_feed_size_mm": 10,
+      "jar_line": "fritsch-classic",
+      "jar_volumes_ml": [
+        12,
+        45,
+        80,
+        250,
+        500
+      ],
+      "sources": [
+        "fritsch-p54-classic"
+      ],
+      "notes": "Effective diameter given as '~250 mm'. Sample quantity 0.5-900 ml. 100-120 V variant: 05.5010.00."
+    },
+    {
+      "id": "fritsch-p52-classic",
+      "supplier": "Fritsch",
+      "model": "PULVERISETTE 5/2 classic line",
+      "order_number": "05.6020.00",
+      "speed_ratio": -2.19,
+      "sun_speed_rpm": [
+        50,
+        400
+      ],
+      "grinding_stations": 2,
+      "effective_diameter_mm": null,
+      "max_feed_size_mm": 10,
+      "jar_line": "fritsch-classic",
+      "jar_volumes_ml": [
+        12,
+        45,
+        80,
+        250,
+        500
+      ],
+      "sources": [
+        "fritsch-p52-classic"
+      ],
+      "notes": "Sample quantity 0.5-450 ml. 100-120 V variant: 05.6010.00. Effective diameter left out: not read verbatim from the supplier page."
+    }
+  ],
+  "jars": [
+    {
+      "id": "retsch-easyfit-12",
+      "supplier": "Retsch",
+      "jar_line": "retsch-easyfit",
+      "nominal_volume_ml": 12,
+      "materials": {
+        "hardened_stainless_steel": "01.462.0239"
+      },
+      "sample_volume_ml": [
+        0,
+        5
+      ],
+      "max_feed_size_mm": 1,
+      "ball_charge": [
+        {
+          "diameter_mm": 5,
+          "count": [
+            50,
+            50
+          ]
+        },
+        {
+          "diameter_mm": 7,
+          "count": [
+            15,
+            15
+          ]
+        },
+        {
+          "diameter_mm": 10,
+          "count": [
+            5,
+            5
+          ]
+        }
+      ],
+      "small_ball_mass_g": {},
+      "sources": [
+        "retsch-pm100-order",
+        "retsch-pm300"
+      ],
+      "notes": "Sample amount given as 'up to 5 ml'. Ball counts are the minimum per jar."
+    },
+    {
+      "id": "retsch-easyfit-25",
+      "supplier": "Retsch",
+      "jar_line": "retsch-easyfit",
+      "nominal_volume_ml": 25,
+      "materials": {
+        "hardened_stainless_steel": "01.462.0240"
+      },
+      "sample_volume_ml": [
+        0,
+        10
+      ],
+      "max_feed_size_mm": 1,
+      "ball_charge": [
+        {
+          "diameter_mm": 5,
+          "count": [
+            95,
+            100
+          ]
+        },
+        {
+          "diameter_mm": 7,
+          "count": [
+            25,
+            30
+          ]
+        },
+        {
+          "diameter_mm": 10,
+          "count": [
+            10,
+            10
+          ]
+        }
+      ],
+      "small_ball_mass_g": {},
+      "sources": [
+        "retsch-pm100-order",
+        "retsch-pm300"
+      ],
+      "notes": "Sample amount given as 'up to 10 ml'. Ball counts are the minimum per jar."
+    },
+    {
+      "id": "retsch-easyfit-50",
+      "supplier": "Retsch",
+      "jar_line": "retsch-easyfit",
+      "nominal_volume_ml": 50,
+      "materials": {
+        "hardened_stainless_steel": "01.462.0516",
+        "tungsten_carbide": "01.462.0494",
+        "agate": "01.462.0509",
+        "sintered_alumina": "01.462.0507",
+        "zirconia": "01.462.0508"
+      },
+      "sample_volume_ml": [
+        5,
+        20
+      ],
+      "max_feed_size_mm": 3,
+      "ball_charge": [
+        {
+          "diameter_mm": 5,
+          "count": [
+            200,
+            200
+          ]
+        },
+        {
+          "diameter_mm": 7,
+          "count": [
+            50,
+            70
+          ]
+        },
+        {
+          "diameter_mm": 10,
+          "count": [
+            20,
+            20
+          ]
+        },
+        {
+          "diameter_mm": 15,
+          "count": [
+            7,
+            7
+          ]
+        },
+        {
+          "diameter_mm": 20,
+          "count": [
+            3,
+            4
+          ]
+        }
+      ],
+      "small_ball_mass_g": {},
+      "sources": [
+        "retsch-pm100-order",
+        "retsch-pm300"
+      ],
+      "notes": "Ball counts are the minimum per jar."
+    },
+    {
+      "id": "retsch-easyfit-80",
+      "supplier": "Retsch",
+      "jar_line": "retsch-easyfit",
+      "nominal_volume_ml": 80,
+      "materials": {
+        "hardened_stainless_steel": "01.462.0517",
+        "tungsten_carbide": "01.462.0495",
+        "agate": "01.462.0511",
+        "zirconia": "01.462.0510"
+      },
+      "sample_volume_ml": [
+        10,
+        35
+      ],
+      "max_feed_size_mm": 4,
+      "ball_charge": [
+        {
+          "diameter_mm": 5,
+          "count": [
+            250,
+            330
+          ]
+        },
+        {
+          "diameter_mm": 7,
+          "count": [
+            70,
+            120
+          ]
+        },
+        {
+          "diameter_mm": 10,
+          "count": [
+            30,
+            40
+          ]
+        },
+        {
+          "diameter_mm": 15,
+          "count": [
+            12,
+            12
+          ]
+        },
+        {
+          "diameter_mm": 20,
+          "count": [
+            5,
+            5
+          ]
+        }
+      ],
+      "small_ball_mass_g": {},
+      "sources": [
+        "retsch-pm100-order",
+        "retsch-pm300"
+      ],
+      "notes": "Ball counts are the minimum per jar."
+    },
+    {
+      "id": "retsch-easyfit-125",
+      "supplier": "Retsch",
+      "jar_line": "retsch-easyfit",
+      "nominal_volume_ml": 125,
+      "materials": {
+        "hardened_stainless_steel": "01.462.0518",
+        "tungsten_carbide": "01.462.0527",
+        "agate": "01.462.0515",
+        "sintered_alumina": "01.462.0512",
+        "zirconia": "01.462.0513"
+      },
+      "sample_volume_ml": [
+        15,
+        50
+      ],
+      "max_feed_size_mm": 4,
+      "ball_charge": [
+        {
+          "diameter_mm": 5,
+          "count": [
+            500,
+            500
+          ]
+        },
+        {
+          "diameter_mm": 7,
+          "count": [
+            110,
+            180
+          ]
+        },
+        {
+          "diameter_mm": 10,
+          "count": [
+            50,
+            60
+          ]
+        },
+        {
+          "diameter_mm": 15,
+          "count": [
+            18,
+            18
+          ]
+        },
+        {
+          "diameter_mm": 20,
+          "count": [
+            7,
+            7
+          ]
+        }
+      ],
+      "small_ball_mass_g": {},
+      "sources": [
+        "retsch-pm100-order",
+        "retsch-pm300"
+      ],
+      "notes": "Ball counts are the minimum per jar."
+    },
+    {
+      "id": "retsch-easyfit-250",
+      "supplier": "Retsch",
+      "jar_line": "retsch-easyfit",
+      "nominal_volume_ml": 250,
+      "materials": {
+        "hardened_stainless_steel": "01.462.0519",
+        "tungsten_carbide": "01.462.0497",
+        "agate": "01.462.0502",
+        "sintered_alumina": "01.462.0499",
+        "zirconia": "01.462.0500"
+      },
+      "sample_volume_ml": [
+        25,
+        120
+      ],
+      "max_feed_size_mm": 6,
+      "ball_charge": [
+        {
+          "diameter_mm": 5,
+          "count": [
+            1100,
+            1200
+          ]
+        },
+        {
+          "diameter_mm": 7,
+          "count": [
+            220,
+            350
+          ]
+        },
+        {
+          "diameter_mm": 10,
+          "count": [
+            100,
+            120
+          ]
+        },
+        {
+          "diameter_mm": 15,
+          "count": [
+            35,
+            45
+          ]
+        },
+        {
+          "diameter_mm": 20,
+          "count": [
+            15,
+            15
+          ]
+        },
+        {
+          "diameter_mm": 30,
+          "count": [
+            5,
+            5
+          ]
+        }
+      ],
+      "small_ball_mass_g": {},
+      "sources": [
+        "retsch-pm100-order",
+        "retsch-pm300"
+      ],
+      "notes": "Ball counts are the minimum per jar."
+    },
+    {
+      "id": "retsch-easyfit-500",
+      "supplier": "Retsch",
+      "jar_line": "retsch-easyfit",
+      "nominal_volume_ml": 500,
+      "materials": {
+        "hardened_stainless_steel": "01.462.0520",
+        "tungsten_carbide": "01.462.0498",
+        "agate": "01.462.0506",
+        "sintered_alumina": "01.462.0503",
+        "zirconia": "01.462.0504"
+      },
+      "sample_volume_ml": [
+        75,
+        220
+      ],
+      "max_feed_size_mm": 10,
+      "ball_charge": [
+        {
+          "diameter_mm": 5,
+          "count": [
+            2000,
+            2000
+          ]
+        },
+        {
+          "diameter_mm": 7,
+          "count": [
+            440,
+            700
+          ]
+        },
+        {
+          "diameter_mm": 10,
+          "count": [
+            200,
+            300
+          ]
+        },
+        {
+          "diameter_mm": 15,
+          "count": [
+            70,
+            70
+          ]
+        },
+        {
+          "diameter_mm": 20,
+          "count": [
+            25,
+            25
+          ]
+        },
+        {
+          "diameter_mm": 30,
+          "count": [
+            8,
+            8
+          ]
+        }
+      ],
+      "small_ball_mass_g": {},
+      "sources": [
+        "retsch-pm100-order",
+        "retsch-pm300-order",
+        "retsch-pm300"
+      ],
+      "notes": "The tungsten carbide jar is listed on the PM 300 order page only. Ball counts are the minimum per jar."
+    },
+    {
+      "id": "fritsch-classic-12",
+      "supplier": "Fritsch",
+      "jar_line": "fritsch-classic",
+      "nominal_volume_ml": 12,
+      "materials": {
+        "agate": "50.5050.00",
+        "sintered_alumina": "50.5060.00",
+        "silicon_nitride": "50.5310.00",
+        "zirconia": "50.5110.00",
+        "hardened_stainless_steel": "50.5090.00",
+        "tungsten_carbide": "50.5080.00"
+      },
+      "sample_volume_ml": [
+        0.5,
+        5
+      ],
+      "max_feed_size_mm": null,
+      "ball_charge": [
+        {
+          "diameter_mm": 5,
+          "count": [
+            50,
+            50
+          ]
+        },
+        {
+          "diameter_mm": 10,
+          "count": [
+            6,
+            6
+          ]
+        }
+      ],
+      "small_ball_mass_g": {
+        "zirconia": 20,
+        "hardened_stainless_steel": 30,
+        "tungsten_carbide": 50
+      },
+      "sources": [
+        "fritsch-p7-classic-acc",
+        "fritsch-p6-classic-acc"
+      ],
+      "notes": "small_ball_mass_g is the recommended mass of balls of 3 mm or less."
+    },
+    {
+      "id": "fritsch-classic-45",
+      "supplier": "Fritsch",
+      "jar_line": "fritsch-classic",
+      "nominal_volume_ml": 45,
+      "materials": {
+        "agate": "50.7050.00",
+        "sintered_alumina": "50.7060.00",
+        "silicon_nitride": "50.7310.00",
+        "zirconia": "50.7110.00",
+        "hardened_stainless_steel": "50.7090.00",
+        "tungsten_carbide": "50.7080.00"
+      },
+      "sample_volume_ml": [
+        3,
+        20
+      ],
+      "max_feed_size_mm": null,
+      "ball_charge": [
+        {
+          "diameter_mm": 5,
+          "count": [
+            180,
+            180
+          ]
+        },
+        {
+          "diameter_mm": 10,
+          "count": [
+            18,
+            18
+          ]
+        }
+      ],
+      "small_ball_mass_g": {
+        "zirconia": 70,
+        "hardened_stainless_steel": 90,
+        "tungsten_carbide": 200
+      },
+      "sources": [
+        "fritsch-p7-classic-acc",
+        "fritsch-p6-classic-acc"
+      ],
+      "notes": "Counts for balls larger than 10 mm left out: their table column could not be read reliably."
+    },
+    {
+      "id": "fritsch-classic-80",
+      "supplier": "Fritsch",
+      "jar_line": "fritsch-classic",
+      "nominal_volume_ml": 80,
+      "materials": {
+        "agate": null,
+        "sintered_alumina": null,
+        "silicon_nitride": null,
+        "zirconia": null,
+        "hardened_stainless_steel": null,
+        "tungsten_carbide": null
+      },
+      "sample_volume_ml": [
+        10,
+        35
+      ],
+      "max_feed_size_mm": null,
+      "ball_charge": [
+        {
+          "diameter_mm": 5,
+          "count": [
+            250,
+            250
+          ]
+        },
+        {
+          "diameter_mm": 10,
+          "count": [
+            25,
+            25
+          ]
+        }
+      ],
+      "small_ball_mass_g": {
+        "zirconia": 100,
+        "hardened_stainless_steel": 150,
+        "tungsten_carbide": 300
+      },
+      "sources": [
+        "fritsch-p6-classic-acc",
+        "fritsch-p54-classic-acc"
+      ],
+      "notes": "Counts for balls larger than 10 mm left out: their table column could not be read reliably. Order numbers left out: not read verbatim from the supplier page."
+    },
+    {
+      "id": "fritsch-classic-250",
+      "supplier": "Fritsch",
+      "jar_line": "fritsch-classic",
+      "nominal_volume_ml": 250,
+      "materials": {
+        "agate": "50.2055.00",
+        "sintered_alumina": "50.2060.00",
+        "silicon_nitride": "50.2310.00",
+        "zirconia": "50.2110.00",
+        "hardened_stainless_steel": "50.2090.00",
+        "tungsten_carbide": "50.2080.00"
+      },
+      "sample_volume_ml": [
+        30,
+        125
+      ],
+      "max_feed_size_mm": null,
+      "ball_charge": [
+        {
+          "diameter_mm": 5,
+          "count": [
+            1200,
+            1200
+          ]
+        },
+        {
+          "diameter_mm": 10,
+          "count": [
+            50,
+            50
+          ]
+        }
+      ],
+      "small_ball_mass_g": {
+        "zirconia": 400,
+        "hardened_stainless_steel": 500,
+        "tungsten_carbide": 1000
+      },
+      "sources": [
+        "fritsch-p6-classic-acc",
+        "fritsch-p54-classic-acc"
+      ],
+      "notes": "Counts for balls larger than 10 mm left out: their table column could not be read reliably."
+    },
+    {
+      "id": "fritsch-classic-500",
+      "supplier": "Fritsch",
+      "jar_line": "fritsch-classic",
+      "nominal_volume_ml": 500,
+      "materials": {
+        "agate": "50.1055.00",
+        "sintered_alumina": "50.1060.00",
+        "silicon_nitride": "50.1310.00",
+        "zirconia": "50.1110.00",
+        "hardened_stainless_steel": "50.1090.00"
+      },
+      "sample_volume_ml": [
+        80,
+        225
+      ],
+      "max_feed_size_mm": null,
+      "ball_charge": [
+        {
+          "diameter_mm": 5,
+          "count": [
+            2000,
+            2000
+          ]
+        },
+        {
+          "diameter_mm": 10,
+          "count": [
+            100,
+            100
+          ]
+        }
+      ],
+      "small_ball_mass_g": {
+        "zirconia": 800,
+        "hardened_stainless_steel": 1100,
+        "tungsten_carbide": 2100
+      },
+      "sources": [
+        "fritsch-p6-classic-acc",
+        "fritsch-p54-classic-acc"
+      ],
+      "notes": "Counts for balls larger than 10 mm left out: their table column could not be read reliably."
+    },
+    {
+      "id": "fritsch-p7-premium-20",
+      "supplier": "Fritsch",
+      "jar_line": "fritsch-p7-premium",
+      "nominal_volume_ml": 20,
+      "materials": {
+        "agate": "50.9820.00",
+        "sintered_alumina": "50.9830.00",
+        "silicon_nitride": "50.9870.00",
+        "zirconia": "50.9860.00",
+        "hardened_stainless_steel": "50.9850.00",
+        "tungsten_carbide": "50.9840.00"
+      },
+      "sample_volume_ml": [
+        1,
+        9
+      ],
+      "max_feed_size_mm": null,
+      "ball_charge": [
+        {
+          "diameter_mm": 5,
+          "count": [
+            80,
+            80
+          ]
+        },
+        {
+          "diameter_mm": 10,
+          "count": [
+            10,
+            10
+          ]
+        }
+      ],
+      "small_ball_mass_g": {
+        "zirconia": 30,
+        "hardened_stainless_steel": 40,
+        "tungsten_carbide": 80
+      },
+      "sources": [
+        "fritsch-p7-premium-acc"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "fritsch-p7-premium-45",
+      "supplier": "Fritsch",
+      "jar_line": "fritsch-p7-premium",
+      "nominal_volume_ml": 45,
+      "materials": {
+        "agate": "50.9720.00",
+        "sintered_alumina": "50.9730.00",
+        "silicon_nitride": "50.9770.00",
+        "zirconia": "50.9760.00",
+        "hardened_stainless_steel": "50.9750.00",
+        "tungsten_carbide": "50.9740.00"
+      },
+      "sample_volume_ml": [
+        3,
+        20
+      ],
+      "max_feed_size_mm": null,
+      "ball_charge": [
+        {
+          "diameter_mm": 5,
+          "count": [
+            180,
+            180
+          ]
+        },
+        {
+          "diameter_mm": 10,
+          "count": [
+            18,
+            18
+          ]
+        }
+      ],
+      "small_ball_mass_g": {
+        "zirconia": 70,
+        "hardened_stainless_steel": 90,
+        "tungsten_carbide": 200
+      },
+      "sources": [
+        "fritsch-p7-premium-acc"
+      ],
+      "notes": "Counts for balls larger than 10 mm left out: their table column could not be read reliably."
+    },
+    {
+      "id": "fritsch-p7-premium-80",
+      "supplier": "Fritsch",
+      "jar_line": "fritsch-p7-premium",
+      "nominal_volume_ml": 80,
+      "materials": {
+        "agate": "50.9620.00",
+        "sintered_alumina": "50.9630.00",
+        "silicon_nitride": "50.9670.00",
+        "zirconia": "50.9660.00",
+        "hardened_stainless_steel": "50.9650.00",
+        "tungsten_carbide": "50.9640.00"
+      },
+      "sample_volume_ml": [
+        10,
+        35
+      ],
+      "max_feed_size_mm": null,
+      "ball_charge": [
+        {
+          "diameter_mm": 5,
+          "count": [
+            250,
+            250
+          ]
+        },
+        {
+          "diameter_mm": 10,
+          "count": [
+            25,
+            25
+          ]
+        }
+      ],
+      "small_ball_mass_g": {
+        "zirconia": 100,
+        "hardened_stainless_steel": 150,
+        "tungsten_carbide": 300
+      },
+      "sources": [
+        "fritsch-p7-premium-acc"
+      ],
+      "notes": "Counts for balls larger than 10 mm left out: their table column could not be read reliably."
+    },
+    {
+      "id": "fritsch-p5-premium-125",
+      "supplier": "Fritsch",
+      "jar_line": "fritsch-p5-premium",
+      "nominal_volume_ml": 125,
+      "materials": {
+        "agate": "50.6840.00"
+      },
+      "sample_volume_ml": [
+        15,
+        50
+      ],
+      "max_feed_size_mm": null,
+      "ball_charge": [
+        {
+          "diameter_mm": 5,
+          "count": [
+            600,
+            600
+          ]
+        },
+        {
+          "diameter_mm": 10,
+          "count": [
+            35,
+            35
+          ]
+        },
+        {
+          "diameter_mm": 15,
+          "count": [
+            25,
+            25
+          ]
+        },
+        {
+          "diameter_mm": 20,
+          "count": [
+            9,
+            9
+          ]
+        }
+      ],
+      "small_ball_mass_g": {},
+      "sources": [
+        "fritsch-p5-premium-acc"
+      ],
+      "notes": "Only an agate bowl is offered in 125 ml; other materials come in 150 ml."
+    },
+    {
+      "id": "fritsch-p5-premium-150",
+      "supplier": "Fritsch",
+      "jar_line": "fritsch-p5-premium",
+      "nominal_volume_ml": 150,
+      "materials": {
+        "zirconia": "50.6900.00",
+        "hardened_stainless_steel": "50.6920.00",
+        "tungsten_carbide": "50.6940.00"
+      },
+      "sample_volume_ml": [
+        20,
+        70
+      ],
+      "max_feed_size_mm": null,
+      "ball_charge": [
+        {
+          "diameter_mm": 5,
+          "count": [
+            900,
+            900
+          ]
+        },
+        {
+          "diameter_mm": 10,
+          "count": [
+            40,
+            40
+          ]
+        },
+        {
+          "diameter_mm": 15,
+          "count": [
+            35,
+            35
+          ]
+        },
+        {
+          "diameter_mm": 20,
+          "count": [
+            12,
+            12
+          ]
+        }
+      ],
+      "small_ball_mass_g": {
+        "zirconia": 170,
+        "hardened_stainless_steel": 350,
+        "tungsten_carbide": 800
+      },
+      "sources": [
+        "fritsch-p5-premium-acc"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "fritsch-p5-premium-250",
+      "supplier": "Fritsch",
+      "jar_line": "fritsch-p5-premium",
+      "nominal_volume_ml": 250,
+      "materials": {
+        "agate": "50.6610.00",
+        "silicon_nitride": "50.6450.00",
+        "zirconia": "50.6700.00",
+        "hardened_stainless_steel": "50.6760.00",
+        "tungsten_carbide": "50.6790.00"
+      },
+      "sample_volume_ml": [
+        30,
+        125
+      ],
+      "max_feed_size_mm": null,
+      "ball_charge": [
+        {
+          "diameter_mm": 5,
+          "count": [
+            1200,
+            1200
+          ]
+        },
+        {
+          "diameter_mm": 10,
+          "count": [
+            50,
+            50
+          ]
+        },
+        {
+          "diameter_mm": 15,
+          "count": [
+            45,
+            45
+          ]
+        },
+        {
+          "diameter_mm": 20,
+          "count": [
+            15,
+            15
+          ]
+        }
+      ],
+      "small_ball_mass_g": {
+        "zirconia": 400,
+        "hardened_stainless_steel": 500,
+        "tungsten_carbide": 1000
+      },
+      "sources": [
+        "fritsch-p5-premium-acc"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "fritsch-p5-premium-420",
+      "supplier": "Fritsch",
+      "jar_line": "fritsch-p5-premium",
+      "nominal_volume_ml": 420,
+      "materials": {
+        "agate": "50.6400.00"
+      },
+      "sample_volume_ml": [
+        60,
+        200
+      ],
+      "max_feed_size_mm": null,
+      "ball_charge": [
+        {
+          "diameter_mm": 5,
+          "count": [
+            1800,
+            1800
+          ]
+        },
+        {
+          "diameter_mm": 10,
+          "count": [
+            80,
+            80
+          ]
+        },
+        {
+          "diameter_mm": 15,
+          "count": [
+            60,
+            60
+          ]
+        },
+        {
+          "diameter_mm": 20,
+          "count": [
+            20,
+            20
+          ]
+        }
+      ],
+      "small_ball_mass_g": {},
+      "sources": [
+        "fritsch-p5-premium-acc"
+      ],
+      "notes": "Only an agate bowl is offered in 420 ml; other materials come in 500 ml."
+    },
+    {
+      "id": "fritsch-p5-premium-500",
+      "supplier": "Fritsch",
+      "jar_line": "fritsch-p5-premium",
+      "nominal_volume_ml": 500,
+      "materials": {
+        "silicon_nitride": "50.6480.00",
+        "zirconia": "50.6490.00",
+        "hardened_stainless_steel": "50.6550.00",
+        "tungsten_carbide": "50.6580.00"
+      },
+      "sample_volume_ml": [
+        80,
+        225
+      ],
+      "max_feed_size_mm": null,
+      "ball_charge": [
+        {
+          "diameter_mm": 5,
+          "count": [
+            2000,
+            2000
+          ]
+        },
+        {
+          "diameter_mm": 10,
+          "count": [
+            100,
+            100
+          ]
+        },
+        {
+          "diameter_mm": 15,
+          "count": [
+            70,
+            70
+          ]
+        },
+        {
+          "diameter_mm": 20,
+          "count": [
+            25,
+            25
+          ]
+        }
+      ],
+      "small_ball_mass_g": {
+        "zirconia": 800,
+        "hardened_stainless_steel": 1100,
+        "tungsten_carbide": 2100
+      },
+      "sources": [
+        "fritsch-p5-premium-acc"
+      ],
+      "notes": ""
+    }
+  ]
+}
