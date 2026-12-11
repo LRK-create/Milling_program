@@ -1,13 +1,30 @@
 # CLAUDE.md
 
-Read at the start of every session. Keep it short: only what should shape
-decisions in every session. Replace the parts in <angle brackets>, and add a
-line whenever the agent gets something wrong twice.
+Keep this short: only what should shape decisions in every session. Add a line
+whenever the agent gets something wrong twice.
 
 ## Project
-<mypackage: one or two sentences on what it computes, and for what.>
-Spec, theory and validation documents live in docs/ (Quarto).
-<Priorities, e.g. "Correctness first, then speed.">
+Milling_DOE: a desktop GUI for planning ball-milling experiments and suggesting
+better milling conditions by design of experiments, from the user's results.
+The full spec is docs/spec.qmd; theory and validation are in docs/.
+Priorities: correctness first, then usability, then speed.
+
+## Architecture
+- Calculations (stoichiometry, ball-to-powder ratio, DOE) are plain functions
+  in the package under src/, with no GUI imports. The GUI only calls them.
+- GUI: PySide6 (Qt) desktop app with a native macOS look: native style,
+  system font, light/dark mode from the system, no custom stylesheets.
+- DOE: Bayesian optimisation with BoTorch (Gaussian process, expected
+  improvement) over sun-wheel speed and milling time only. 2 starting
+  experiments from a Latin hypercube; zero milling time means zero conversion.
+- Mill/jar catalogue: src/mypackage/data/planetary_mills.json, read by
+  catalogue.py. Planetary mills from Retsch and Fritsch only, for now. Only
+  values read verbatim from a supplier page, each citing that page. Leave out
+  anything seen only in a summary, inferred, or remembered.
+- Jar filling: balls plus powder (solid volumes) must not exceed 1/3 of the
+  jar volume.
+- Projects are saved as JSON.
+- Chemical data comes from PubChem online. Tests never touch the network: mock it.
 
 ## Done means
 - `pixi run check` passes (ruff, mypy, pytest)
@@ -15,8 +32,9 @@ Spec, theory and validation documents live in docs/ (Quarto).
 - New behaviour has a test; new physics has a validation document in docs/validation/
 
 ## Conventions
-- <Units, e.g. "Atomic units internally; convert only at input and output">
-- <Array layouts, e.g. "Positions have shape (n_atoms, 3)">
+- SI units inside the code (kg, m, s, rad/s). Convert to/from user units
+  (g, mm, rpm, min, %) only at the GUI and file boundary.
+- Conversion is stored as a fraction 0–1. Composition is in mole fractions.
 - Type-annotate all functions
 - One commit per logical change; the message says why
 - Add dependencies with `pixi add --pypi <package>` so they go in pyproject.toml
