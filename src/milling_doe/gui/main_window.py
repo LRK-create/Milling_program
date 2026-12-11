@@ -688,9 +688,10 @@ _EDITABLE = Qt.ItemFlag.ItemIsEditable
 
 def _num(value: float, decimals: int | None = None) -> str:
     """A number in the user's locale, like the spin boxes show it."""
-    if decimals is None:
-        return QLocale().toString(float(value), "g", 6)
-    return QLocale().toString(float(value), "f", decimals)
+    # Formatted in Python with the locale's decimal separator swapped in:
+    # QLocale.toString's signature differs between PySide6 versions.
+    text = f"{value:.6g}" if decimals is None else f"{value:.{decimals}f}"
+    return text.replace(".", QLocale().decimalPoint())
 
 
 def _pct(fraction: float, decimals: int = 1) -> str:
