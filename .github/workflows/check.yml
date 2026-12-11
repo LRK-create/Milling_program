@@ -15,6 +15,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # The GUI tests run Qt off screen; PyPI's Qt still needs these system
+      # libraries, which the runner image may not have.
+      - name: Install Qt system libraries
+        run: >-
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends
+          libegl1 libgl1 libxkbcommon0 libfontconfig1 libdbus-1-3
+
       - uses: prefix-dev/setup-pixi@v0.9.3
         with:
           pixi-version: v0.83.0

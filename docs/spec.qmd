@@ -63,6 +63,19 @@ and lets the user enter the values by hand. The user can override every
 looked-up value. The tests never use the network: they use recorded PubChem
 responses.
 
+A CAS number does not always lead to one compound in PubChem. A name search
+may find nothing (Li₂S, 12136-58-2) or a different form (P₄S₁₀ for P₂S₅,
+1314-80-3), and the registry-number search also returns ions, hydrates and
+related compounds. The program therefore lists every match, name-search hit
+first, with its formula and molar mass, and the user picks one. Nothing is
+picked automatically. PubChem gives molar masses rounded to about four
+significant figures.
+
+PubChem densities are free text (e.g. "1.856 @ 14 °C/4 °C"). Texts that start
+with a number are offered as suggestions, read as g/cm³, each shown with its
+source text; texts about a melt or liquid are skipped. The user confirms or
+types the density.
+
 ### Target composition and weighing
 
 The user gives the amount of each chemical relative to the others, e.g.
@@ -165,19 +178,24 @@ The search space is:
 The method is **Bayesian optimisation**, implemented with
 [BoTorch](https://botorch.org):
 
-- **Starting design.** The first **2** experiments are proposed by a
-  space-filling design (a Latin hypercube) over the search space, with a fixed
-  random seed. Experiments the user has already recorded count towards the 2.
+- **Starting design.** The first **2** experiments are proposed by a centred
+  Latin hypercube over the search space, with a fixed random seed: each
+  parameter range is cut into 2 strata and each point sits at the centre of one
+  stratum per parameter, so neither point is on a boundary. Experiments the
+  user has already recorded count towards the 2.
 - **Zero time, zero conversion.** Milling for zero time gives zero conversion,
-  at any speed. The program adds this as known data at $t = 0$ across the
-  speed range when it fits the model. These points are not shown as
-  experiments, and the program never suggests $t = 0$.
+  at any speed. The program adds this as known data at $t = 0$ at 5 speeds
+  spread over the speed range when it fits the model. These points are not
+  shown as experiments. Suggested times are at least 1 % of the maximum time,
+  so the program never suggests $t = 0$.
 - **Model.** After the starting design, a Gaussian-process model of conversion
   against speed and time is fitted to all recorded experiments plus the
   zero-time points. Inputs are scaled to 0–1 over the search space.
 - **Next experiment.** The program proposes the point with the highest
-  expected improvement over the best conversion recorded so far, and shows the
-  predicted conversion and its uncertainty at that point.
+  expected improvement over the best conversion recorded so far (computed as
+  log expected improvement, which has the same maximum and is numerically
+  stable), and shows the predicted conversion and its uncertainty at that
+  point.
 - Conversion is bounded to 0–1, so predictions are clipped to that range when
   shown.
 - The user can accept, edit or reject a suggestion before running it.
@@ -197,7 +215,26 @@ The GUI is a desktop Python app built with **PySide6 (Qt)**. On macOS it must
 look like a native Mac app: Qt's native macOS style, the system font, a menu
 bar at the top of the screen, standard keyboard shortcuts (⌘N, ⌘O, ⌘S), and
 light and dark mode following the system setting. No custom colours or
-stylesheets that fight the native look.
+stylesheets that fight the native look. Numbers are shown and typed in the
+user's number format (e.g. a decimal comma).
+
+The window has three tabs:
+
+- **Chemicals**: project name, final batch mass, longest milling time to try,
+  and the chemicals with their molar mass, density, relative molar amount and
+  the mass to weigh. "Add Chemical…" looks up a CAS number and lists the
+  PubChem matches.
+- **Milling Setup**: mill and jar from the catalogue (or custom), jar and ball
+  material, ball density, diameter and count, the supplier's recommended ball
+  count, and the ball mass, ball-to-powder ratios and jar filling, or why the
+  setup is not accepted. Ball material follows the jar material where the
+  supplier offers it.
+- **Experiments**: the recorded experiments, a form to record one, and
+  "Suggest Next Experiment". "Use Suggestion" copies the suggestion into the
+  form, where the user can still change it before recording.
+
+Start it with `pixi run app`, or `python -m milling_doe.gui`, optionally with a
+project file to open.
 
 ## Out of scope for now
 
