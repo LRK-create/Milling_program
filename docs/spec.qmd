@@ -261,6 +261,12 @@ The window has three tabs:
 Start it with `pixi run app`, or `python -m milling_doe.gui`, optionally with a
 project file to open.
 
+The File menu has New, Open…, Open Recent, Save and Save As…. Open Recent lists
+the last 10 projects opened or saved, newest first, and has a Clear Menu item.
+The list is kept in the app's preferences (on macOS in ~/Library/Preferences),
+not in the project files. Choosing a project that no longer exists says so and
+removes it from the list.
+
 ## Out of scope for now
 
 - Predicting conversion from first principles (impact energy models).

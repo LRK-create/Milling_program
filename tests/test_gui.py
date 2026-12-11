@@ -5,11 +5,12 @@ from dataclasses import replace
 from pathlib import Path
 
 import pytest
+from PySide6.QtCore import QSettings
 from PySide6.QtWidgets import QMessageBox, QTableWidgetItem
 from pytestqt.qtbot import QtBot
 
 from milling_doe.gui.chemical_dialog import ChemicalDialog
-from milling_doe.gui.main_window import MainWindow
+from milling_doe.gui.main_window import MAX_RECENT, MainWindow, recent_projects
 from milling_doe.gui.units import G_PER_MOL, MINUTE, RPM
 from milling_doe.project import Chemical
 from milling_doe.pubchem import Fetch
@@ -28,6 +29,15 @@ def no_modal_dialogs(monkeypatch: pytest.MonkeyPatch) -> None:
 
     for name in ("question", "warning", "information", "critical"):
         monkeypatch.setattr(QMessageBox, name, fail)
+
+
+@pytest.fixture(autouse=True)
+def own_settings(tmp_path: Path) -> None:
+    """Keep the recent-projects list in a temporary folder, not the user's."""
+    QSettings.setDefaultFormat(QSettings.Format.IniFormat)
+    QSettings.setPath(
+        QSettings.Format.IniFormat, QSettings.Scope.UserScope, str(tmp_path / "prefs")
+    )
 
 
 @pytest.fixture
@@ -178,3 +188,59 @@ def test_save_and_open_round_trip(window: MainWindow, tmp_path: Path) -> None:
     assert window.jar_combo.currentText() == "45 ml"
     assert window.n_balls_spin.value() == 18
     assert not window.isWindowModified()
+
+
+def recent_menu_texts(window: MainWindow) -> list[str]:
+    window.fill_recent_menu()
+    return [a.text() for a in window.recent_menu.actions() if not a.isSeparator()]
+
+
+def test_saved_and_opened_projects_are_listed_as_recent(
+    window: MainWindow, tmp_path: Path
+) -> None:
+    assert recent_menu_texts(window) == ["No Recent Projects", "Clear Menu"]
+    first, second = tmp_path / "first.json", tmp_path / "second.json"
+    window.save_to(first)
+    window.save_to(second)
+    window.open_path(first)
+    assert recent_projects() == [first.resolve(), second.resolve()]
+    assert recent_menu_texts(window) == ["first.json", "second.json", "Clear Menu"]
+
+
+def test_choosing_a_recent_project_opens_it(window: MainWindow, tmp_path: Path) -> None:
+    window.add_chemical(LI2S)
+    path = tmp_path / "li2s.json"
+    window.save_to(path)
+    window.new_project()
+    assert window.project.chemicals == []
+    window.fill_recent_menu()
+    window.recent_menu.actions()[0].trigger()
+    assert window.project.chemicals == [LI2S]
+    assert window.path == path.resolve()
+
+
+def test_a_missing_recent_project_is_removed(
+    window: MainWindow, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    path = tmp_path / "gone.json"
+    window.save_to(path)
+    path.unlink()
+    warnings: list[str] = []
+    monkeypatch.setattr(QMessageBox, "warning", lambda *args: warnings.append(args[2]))
+    window.open_recent(path.resolve())
+    assert "no longer exists" in warnings[0]
+    assert recent_projects() == []
+
+
+def test_recent_list_is_capped_and_can_be_cleared(
+    window: MainWindow, tmp_path: Path
+) -> None:
+    for i in range(MAX_RECENT + 3):
+        window.save_to(tmp_path / f"p{i}.json")
+    paths = recent_projects()
+    assert len(paths) == MAX_RECENT
+    assert paths[0].name == f"p{MAX_RECENT + 2}.json"
+    window.fill_recent_menu()
+    clear = [a for a in window.recent_menu.actions() if a.text() == "Clear Menu"]
+    clear[0].trigger()
+    assert recent_projects() == []
