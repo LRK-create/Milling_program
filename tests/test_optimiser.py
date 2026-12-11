@@ -11,6 +11,7 @@ from milling_doe.optimiser import (
     MIN_TIME_FRACTION,
     N_START,
     Observation,
+    model_map,
     starting_design,
     suggest_next,
 )
@@ -93,3 +94,37 @@ def test_bad_input_is_rejected(
 ) -> None:
     with pytest.raises(ValueError):
         suggest_next([Observation(7.0, 30.0, conversion)], speeds, max_time)
+
+
+def test_model_map_covers_the_search_space() -> None:
+    m = model_map(OBSERVED, SPEEDS, MAX_TIME, n=11)
+    assert m.mean.shape == m.std.shape == (11, 11)
+    assert m.speeds[0] == SPEEDS[0] and m.speeds[-1] == pytest.approx(SPEEDS[1])
+    assert m.times[0] == 0 and m.times[-1] == MAX_TIME
+    assert np.all((m.mean >= 0) & (m.mean <= 1))
+    assert np.all(m.std >= 0)
+
+
+def test_model_map_is_near_zero_at_zero_time_and_near_the_data() -> None:
+    m = model_map(OBSERVED, SPEEDS, MAX_TIME, n=41)
+    assert np.all(m.mean[0] < 0.05)  # t = 0 row: the known zero-time points
+    for o in OBSERVED:
+        i = int(np.argmin(abs(m.times - o.time)))
+        j = int(np.argmin(abs(m.speeds - o.speed)))
+        assert m.mean[i, j] == pytest.approx(o.conversion, abs=0.08)
+
+
+def test_model_map_agrees_with_the_suggestion() -> None:
+    """The map shows the model suggest_next uses: same prediction at its point."""
+    s = suggest_next(OBSERVED, SPEEDS, MAX_TIME)
+    m = model_map(OBSERVED, SPEEDS, MAX_TIME, n=201)
+    i = int(np.argmin(abs(m.times - s.time)))
+    j = int(np.argmin(abs(m.speeds - s.speed)))
+    assert s.predicted_conversion is not None and s.uncertainty is not None
+    assert m.mean[i, j] == pytest.approx(s.predicted_conversion, abs=0.02)
+    assert m.std[i, j] == pytest.approx(s.uncertainty, abs=0.02)
+
+
+def test_model_map_needs_the_starting_experiments() -> None:
+    with pytest.raises(ValueError, match="at least"):
+        model_map(OBSERVED[: N_START - 1], SPEEDS, MAX_TIME)

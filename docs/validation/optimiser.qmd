@@ -63,6 +63,60 @@ print(f"best after {N_EXPERIMENTS} experiments: {best:.3f} "
 assert best > start_best
 ```
 
+## What the model has learnt
+
+After the run above, the model's predicted conversion (`model_map`, the maps
+shown in the app) is compared with the made-up response it was learning. Near
+the experiments, and especially around the best point, the prediction should
+be close; far from any experiment it may be off, which the uncertainty map
+should show.
+
+```{python}
+import matplotlib.pyplot as plt
+
+from milling_doe.optimiser import model_map
+
+m = model_map(observations, SPEEDS, MAX_TIME)
+true = np.array([[conversion(s, t) for s in m.speeds] for t in m.times])
+error = np.abs(m.mean - true)
+
+fig, axes = plt.subplots(1, 3, figsize=(10, 3.4), sharey=True, layout="constrained")
+blues = plt.get_cmap("Blues")
+panels = [
+    (true, "Made-up response", blues, 1.0),
+    (m.mean, "Model prediction", blues, 1.0),
+    (m.std, "Model uncertainty (1 SD)", plt.get_cmap("Greys"), None),
+]
+for ax, (values, title, cmap, top) in zip(axes, panels, strict=True):
+    mesh = ax.pcolormesh(m.speeds / RPM, m.times / 60, values, cmap=cmap,
+                         shading="gouraud", vmin=0, vmax=top)
+    fig.colorbar(mesh, ax=ax, location="bottom", shrink=0.9)
+    ax.plot([o.speed / RPM for o in observations],
+            [o.time / 60 for o in observations],
+            "o", mfc="white", mec="black", mew=1.5, ms=6, clip_on=False)
+    ax.set_title(title, loc="left", fontsize=10)
+    ax.set_xlabel("Speed (rpm)")
+axes[0].set_ylabel("Milling time (min)")
+plt.show()
+
+best = max(observations, key=lambda o: o.conversion)
+i = int(np.argmin(abs(m.times - best.time)))
+j = int(np.argmin(abs(m.speeds - best.speed)))
+print(f"at the best experiment: predicted {m.mean[i, j]:.3f}, "
+      f"true {true[i, j]:.3f}")
+print(f"largest error over the map: {error.max():.3f}")
+print(f"errors within 2 SD of the prediction: {np.mean(error <= 2 * m.std):.0%}")
+assert abs(m.mean[i, j] - true[i, j]) < 0.05
+```
+
+Around the best conditions the model matches the response well, which is what
+the optimiser needs to find them. Away from the experiments it is
+overconfident: at high speed and short time, where no experiment was run, it
+predicts far less conversion than the response gives, with a small
+uncertainty, so many grid errors lie outside two standard deviations. Read the
+uncertainty map as "where the model has data", not as a calibrated error bar,
+and do not trust predictions far from any experiment.
+
 ## Against random search
 
 The same budget of 12 experiments, spent on random points instead, over

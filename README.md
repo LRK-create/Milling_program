@@ -34,7 +34,8 @@ and time to try next by Bayesian optimisation.
 > - **Optimiser.** It varies only speed and time. It fits all experiments in a
 >   project together, even ones recorded with a different mill, jar or balls.
 >   It has been tested only on a made-up response, where it beat random search
->   by a modest margin.
+>   by a modest margin. Far from any experiment its uncertainty is too small,
+>   so the uncertainty map shows where it has data, not a reliable error bar.
 > - **Platforms.** Tested on Apple-silicon Macs and on Linux (in CI). Intel
 >   Macs are supported by the environment but untested; Windows is not
 >   supported.
@@ -57,7 +58,9 @@ and time to try next by Bayesian optimisation.
   [BoTorch](https://botorch.org) over sun-wheel speed and milling time. The
   first 2 experiments come from a space-filling design; after that, a
   Gaussian-process model suggests the point with the highest expected
-  improvement, with its predicted conversion and uncertainty.
+  improvement, with its predicted conversion and uncertainty. Maps of the
+  predicted conversion and uncertainty over speed and time show what the
+  model has learnt and where the suggestion lies.
 - **GUI**: a [PySide6](https://doc.qt.io/qtforpython-6/) desktop app with a
   native macOS look.
 

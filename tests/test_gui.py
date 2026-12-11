@@ -80,7 +80,7 @@ def test_final_product_composition_is_shown(window: MainWindow) -> None:
     window.add_chemical(P2S5)
     assert window.product_formula_label.text() == "Li<sub>3</sub>PS<sub>4</sub>"
     assert window.product_atoms_label.text().startswith(
-        "Atoms: Li 37.5 %, P 12.5 %, S 50.0 %."
+        "Atoms: Li 37.5\u00a0%, P 12.5\u00a0%, S 50.0\u00a0%."
     )
     cell(window, 0, 5).setText("70")
     cell(window, 1, 5).setText("30")
@@ -170,6 +170,48 @@ def test_suggest_record_and_suggest_again(window: MainWindow) -> None:
     suggestion = window.suggestion
     assert suggestion is not None
     assert suggestion.time <= 240 * MINUTE
+
+
+def test_model_maps_follow_the_experiments(window: MainWindow) -> None:
+    plot = window.model_plot
+    assert "milling setup" in plot.message
+    choose(window, "retsch-pm100", "50 ml")
+    window.max_time_spin.setValue(240)
+    assert plot.message.startswith("The model maps appear once 2 experiments")
+    for speed, minutes, conversion in [(250, 60, 21.0), (500, 180, 62.0)]:
+        window.exp_speed_spin.setValue(speed)
+        window.exp_time_spin.setValue(minutes)
+        window.exp_conversion_spin.setValue(conversion)
+        window.record_experiment()
+    assert plot.message == ""
+    assert plot.shown is not None and plot.shown.suggestion is None
+    assert len(plot.shown.observations) == 2
+
+    window.suggest()
+    assert plot.shown.suggestion == window.suggestion
+    # A new experiment makes the suggestion out of date, so it is not drawn.
+    window.exp_conversion_spin.setValue(40.0)
+    window.record_experiment()
+    assert plot.shown.suggestion is None
+    assert len(plot.shown.observations) == 3
+
+
+def test_hovering_names_the_experiment_or_the_prediction(window: MainWindow) -> None:
+    choose(window, "retsch-pm100", "50 ml")
+    window.max_time_spin.setValue(240)
+    for speed, minutes, conversion in [(250, 60, 21.0), (500, 180, 62.0)]:
+        window.exp_speed_spin.setValue(speed)
+        window.exp_time_spin.setValue(minutes)
+        window.exp_conversion_spin.setValue(conversion)
+        window.record_experiment()
+    plot = window.model_plot
+    plot.canvas.draw()
+    panel = plot.figure.axes[0]
+    assert plot.hover_text(panel, 500, 180) == (
+        "Experiment 2: 500 rpm, 180 min, 62 % conversion"
+    )
+    text = plot.hover_text(panel, 400, 30)
+    assert text.startswith("400 rpm, 30 min\nPredicted conversion ")
 
 
 def test_save_and_open_round_trip(window: MainWindow, tmp_path: Path) -> None:
