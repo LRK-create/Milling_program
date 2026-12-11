@@ -4,12 +4,13 @@ The window only collects input, calls the calculation modules and shows
 their results. Values are shown in user units and stored in SI.
 """
 
+import json
 import re
 from dataclasses import replace
 from datetime import date
 from pathlib import Path
 
-from PySide6.QtCore import QLocale, Qt
+from PySide6.QtCore import QLocale, QSettings, Qt
 from PySide6.QtGui import QAction, QCloseEvent, QKeySequence
 from PySide6.QtWidgets import (
     QComboBox,
@@ -94,6 +95,10 @@ class MainWindow(QMainWindow):
             action.setShortcut(key)
             action.triggered.connect(slot)
             file_menu.addAction(action)
+            if slot == self.open_dialog:
+                self.recent_menu = file_menu.addMenu("Open &Recent")
+                self.recent_menu.aboutToShow.connect(self.fill_recent_menu)
+                self.fill_recent_menu()
         file_menu.addSeparator()
         quit_action = QAction("&Quit", self)
         quit_action.setShortcut(QKeySequence.StandardKey.Quit)
@@ -123,7 +128,37 @@ class MainWindow(QMainWindow):
             QMessageBox.warning(self, "Cannot Open Project", str(error))
             return
         self.path = path
+        _remember(path)
         self.show_project()
+
+    def fill_recent_menu(self) -> None:
+        """List the recently opened or saved projects, newest first."""
+        self.recent_menu.clear()
+        paths = recent_projects()
+        for path in paths:
+            action = self.recent_menu.addAction(path.name)
+            action.setToolTip(str(path))
+            action.setStatusTip(str(path))
+            action.triggered.connect(lambda _=False, p=path: self.open_recent(p))
+        if not paths:
+            self.recent_menu.addAction("No Recent Projects").setEnabled(False)
+        self.recent_menu.addSeparator()
+        clear = self.recent_menu.addAction("Clear Menu")
+        clear.setEnabled(bool(paths))
+        clear.triggered.connect(_forget_all)
+
+    def open_recent(self, path: Path) -> None:
+        if not self._discard_ok():
+            return
+        if not path.is_file():
+            QMessageBox.warning(
+                self,
+                "Cannot Open Project",
+                f"{path} no longer exists. It has been removed from the list.",
+            )
+            _forget(path)
+            return
+        self.open_path(path)
 
     def save(self) -> None:
         if self.path is None:
@@ -148,6 +183,7 @@ class MainWindow(QMainWindow):
             QMessageBox.warning(self, "Cannot Save Project", str(error))
             return
         self.path = path
+        _remember(path)
         self.setWindowModified(False)
 
     def _discard_ok(self) -> bool:
@@ -726,6 +762,47 @@ class MainWindow(QMainWindow):
 
 
 _EDITABLE = Qt.ItemFlag.ItemIsEditable
+
+MAX_RECENT = 10
+_RECENT_KEY = "recent_projects"
+
+
+def _settings() -> QSettings:
+    """The app's stored preferences (on macOS, a file in ~/Library/Preferences)."""
+    return QSettings(
+        QSettings.defaultFormat(),
+        QSettings.Scope.UserScope,
+        "Milling DOE",
+        "Milling DOE",
+    )
+
+
+def recent_projects() -> list[Path]:
+    """Recently opened or saved project files, newest first."""
+    try:
+        stored = json.loads(str(_settings().value(_RECENT_KEY, "[]")))
+    except json.JSONDecodeError:
+        return []
+    if not isinstance(stored, list):
+        return []
+    return [Path(p) for p in stored if isinstance(p, str)]
+
+
+def _store_recent(paths: list[Path]) -> None:
+    _settings().setValue(_RECENT_KEY, json.dumps([str(p) for p in paths[:MAX_RECENT]]))
+
+
+def _remember(path: Path) -> None:
+    path = path.resolve()
+    _store_recent([path] + [p for p in recent_projects() if p != path])
+
+
+def _forget(path: Path) -> None:
+    _store_recent([p for p in recent_projects() if p != path])
+
+
+def _forget_all() -> None:
+    _store_recent([])
 
 
 def _num(value: float, decimals: int | None = None) -> str:
