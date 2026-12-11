@@ -1,0 +1,96 @@
+{
+  "Record": {
+    "RecordType": "CID",
+    "RecordNumber": 5234,
+    "RecordTitle": "Sodium Chloride",
+    "Section": [
+      {
+        "TOCHeading": "Chemical and Physical Properties",
+        "Description": "Various chemical and physical properties that are experimentally determined for this compound.  See also the Safety and Hazard Properties section (if available), which has additional properties pertinent to chemical safety and hazards.",
+        "Section": [
+          {
+            "TOCHeading": "Experimental Properties",
+            "Description": "Various experimentally determined properties for this compound.  See also the Safety and Hazard Properties section (if available), which has additional properties pertinent to chemical safety and hazards.",
+            "Section": [
+              {
+                "TOCHeading": "Density",
+                "Description": "This section provides information on the density (with unit) and specific gravity (without unit) of a compound. Density is mass of a unit volume of a compound and commonly expressed in units of kg/m3 or g/cm3. Specific gravity, also known as relative density, is a unit-less quantity, defined as the ratio of the density of a compound to that of a standard reference material (typically, water at 4 °C for liquids and air at room temperature [20 °C or 68 °F] for gases).",
+                "URL": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Map%3A_Fundamentals_of_General_Organic_and_Biological_Chemistry_(McMurry_et_al.)/01%3A_Matter_and_Measurements/1.12%3A_Density_and_Specific_Gravity",
+                "Information": [
+                  {
+                    "ReferenceNumber": 64,
+                    "Description": "PEER REVIEWED",
+                    "Reference": [
+                      "Haynes, W.M. (ed.). CRC Handbook of Chemistry and Physics. 94th Edition. CRC Press LLC, Boca Raton: FL 2013-2014, p. 4-89"
+                    ],
+                    "ExtendedReference": [
+                      {
+                        "Citation": "Haynes, W.M. (ed.). CRC Handbook of Chemistry and Physics. 94th Edition. CRC Press LLC, Boca Raton: FL 2013-2014, p. 4-89",
+                        "Matched": {
+                          "PCLID": 900003140,
+                          "Citation": "Haynes, W.M. (ed.). CRC Handbook of Chemistry and Physics. 94th Edition. CRC Press LLC, Boca Raton: FL 2013-2014, p. 4-89"
+                        }
+                      }
+                    ],
+                    "Value": {
+                      "StringWithMarkup": [
+                        {
+                          "String": "2.17 at 25 °C/4 °C"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "ReferenceNumber": 64,
+                    "Description": "PEER REVIEWED",
+                    "Reference": [
+                      "Westphal G et al; Sodium Chloride. Ullmann's Encyclopedia of Industrial Chemistry. 7th ed. (1999-2013). New York, NY: John Wiley & Sons. Online Posting Date: 5 Jan 2010"
+                    ],
+                    "ExtendedReference": [
+                      {
+                        "Citation": "Westphal G et al; Sodium Chloride. Ullmann's Encyclopedia of Industrial Chemistry. 7th ed. (1999-2013). New York, NY: John Wiley & Sons. Online Posting Date: 5 Jan 2010",
+                        "Matched": {
+                          "PCLID": 906296145,
+                          "Citation": "Westphal G et al; Sodium Chloride. Ullmann's Encyclopedia of Industrial Chemistry. 7th ed. (1999-2013). New York, NY: John Wiley & Sons. Online Posting Date: 5 Jan 2010"
+                        }
+                      }
+                    ],
+                    "Value": {
+                      "StringWithMarkup": [
+                        {
+                          "String": "Enthalpy of formation: -410.9 kJ/mol at 25 °C; Density of molten sodium chloride at 850 °C: 1.549 g/cu cm; latent heat of fusion: 0.52 kJ/g",
+                          "Markup": [
+                            {
+                              "Start": 65,
+                              "Length": 15,
+                              "URL": "https://pubchem.ncbi.nlm.nih.gov/compound/sodium%20chloride",
+                              "Type": "PubChem Internal Link",
+                              "Extra": "CID-5234"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "Reference": [
+      {
+        "ReferenceNumber": 64,
+        "SourceName": "Hazardous Substances Data Bank (HSDB)",
+        "SourceID": "6368",
+        "Name": "SODIUM CHLORIDE",
+        "Description": "The Hazardous Substances Data Bank (HSDB) is a toxicology database that focuses on the toxicology of potentially hazardous chemicals. It provides information on human exposure, industrial hygiene, emergency handling procedures, environmental fate, regulatory requirements, nanomaterials, and related areas. The information in HSDB has been assessed by a Scientific Review Panel.",
+        "URL": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/6368",
+        "LicenseURL": "https://www.nlm.nih.gov/web_policies.html",
+        "IsToxnet": true,
+        "ANID": 4183
+      }
+    ]
+  }
+}

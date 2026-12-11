@@ -1,0 +1,36 @@
+{
+  "PropertyTable": {
+    "Properties": [
+      {
+        "CID": 14817,
+        "MolecularFormula": "P4S10",
+        "MolecularWeight": "444.6",
+        "Title": "Phosphorus sulfide (P2S5)"
+      },
+      {
+        "CID": 11147437,
+        "MolecularFormula": "HPS",
+        "MolecularWeight": "64.05",
+        "Title": "Sulfanylidenephosphane"
+      },
+      {
+        "CID": 16136710,
+        "MolecularFormula": "P2S5",
+        "MolecularWeight": "222.3",
+        "Title": "PhosphorusPentasulfide"
+      },
+      {
+        "CID": 20975642,
+        "MolecularFormula": "H5PS",
+        "MolecularWeight": "68.08",
+        "Title": "Phosphorus Sulfur"
+      },
+      {
+        "CID": 131674121,
+        "MolecularFormula": "H5PS5",
+        "MolecularWeight": "196.4",
+        "Title": "Schembl28641782"
+      }
+    ]
+  }
+}
