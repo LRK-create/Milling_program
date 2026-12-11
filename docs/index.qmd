@@ -1,5 +1,5 @@
 ---
-title: "mypackage"
+title: "Milling_DOE"
 ---
 
 What the package is for, and the theory it implements: the working equations,

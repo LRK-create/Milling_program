@@ -5,7 +5,7 @@ import math
 
 import pytest
 
-from mypackage.catalogue import (
+from milling_doe.catalogue import (
     BallMaterial,
     Catalogue,
     Jar,

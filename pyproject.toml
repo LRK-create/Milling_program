@@ -1,7 +1,7 @@
 [project]
-name = "mypackage"
+name = "milling-doe"
 version = "0.1.0"
-description = "One sentence on what the package does."
+description = "Plan ball-milling experiments and optimise milling speed and time by Bayesian optimisation."
 readme = "README.md"
 requires-python = ">= 3.12"
 dependencies = ["numpy"]
@@ -32,7 +32,7 @@ pyyaml = "*"
 matplotlib = "*"
 
 [tool.pixi.pypi-dependencies]
-mypackage = { path = ".", editable = true }
+milling-doe = { path = ".", editable = true }
 
 [tool.pixi.environments]
 default = { features = ["dev"] }

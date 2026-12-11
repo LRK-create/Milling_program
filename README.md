@@ -48,7 +48,7 @@ that passes the same test.
 ```
 pyproject.toml   package metadata, pixi environment and tasks, tool configuration
 CLAUDE.md        instructions Claude Code reads at the start of every session
-src/mypackage/   the package
+src/milling_doe/ the package
 tests/           pytest tests
 docs/            Quarto site: spec, theory, validation documents
 ```

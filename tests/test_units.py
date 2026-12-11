@@ -5,7 +5,7 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from mypackage.units import HARTREE_IN_EV, ev_to_hartree, hartree_to_ev
+from milling_doe.units import HARTREE_IN_EV, ev_to_hartree, hartree_to_ev
 
 
 # Test that one hartree is correctly converted to eV
