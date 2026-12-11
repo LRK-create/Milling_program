@@ -100,3 +100,9 @@ select = ["E", "F", "I", "B", "UP", "NPY"]
 [tool.mypy]
 files = ["src", "tests"]
 strict = true
+
+# gpytorch (used through BoTorch) ships no type information, so mypy cannot
+# check calls into it; everything else stays strict.
+[[tool.mypy.overrides]]
+module = ["gpytorch", "gpytorch.*"]
+ignore_missing_imports = true
