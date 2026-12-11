@@ -1,0 +1,81 @@
+---
+title: "Validation: weighing"
+---
+
+`precursor_masses` turns a target composition in mole fractions into the mass
+of each precursor to weigh (see the [spec](../spec.qmd)). This document checks
+it on two solid electrolytes made by ball milling, where the result can be
+checked independently: the weighed powders must contain the elements in the
+ratio of the product formula.
+
+Molar masses come from IUPAC standard atomic weights.
+
+```{python}
+import numpy as np
+
+from milling_doe.weighing import precursor_masses
+
+ATOMIC_MASS = {"Li": 6.94, "Na": 22.990, "P": 30.974, "S": 32.06}  # g/mol
+
+
+def molar_mass(formula: dict[str, int]) -> float:
+    """Molar mass in kg/mol of a formula given as {element: count}."""
+    return sum(ATOMIC_MASS[el] * n for el, n in formula.items()) * 1e-3
+
+
+def element_moles(
+    masses: np.ndarray, formulas: list[dict[str, int]]
+) -> dict[str, float]:
+    """Moles of each element in the weighed powders."""
+    totals: dict[str, float] = {}
+    for mass, formula in zip(masses, formulas, strict=True):
+        moles = mass / molar_mass(formula)
+        for el, n in formula.items():
+            totals[el] = totals.get(el, 0.0) + n * moles
+    return totals
+```
+
+## Li₃PS₄ from 75 Li₂S : 25 P₂S₅
+
+$0.75\,\text{Li}_2\text{S} + 0.25\,\text{P}_2\text{S}_5 \to 0.5\,\text{Li}_3\text{PS}_4$,
+so the weighed powders must hold Li : P : S = 3 : 1 : 4, and 1 g of mixture is
+exactly 1 g of Li₃PS₄.
+
+```{python}
+li2s = {"Li": 2, "S": 1}
+p2s5 = {"P": 2, "S": 5}
+total = 1e-3  # kg
+
+masses = precursor_masses([75, 25], [molar_mass(li2s), molar_mass(p2s5)], total)
+print(f"Li2S: {masses[0] * 1e3:.4f} g   P2S5: {masses[1] * 1e3:.4f} g")
+
+moles = element_moles(masses, [li2s, p2s5])
+ratio = {el: n / moles["P"] for el, n in moles.items()}
+print("Li : P : S =", " : ".join(f"{ratio[el]:.6f}" for el in ("Li", "P", "S")))
+
+assert abs(masses.sum() - total) < 1e-15
+assert abs(ratio["Li"] - 3) < 1e-9 and abs(ratio["S"] - 4) < 1e-9
+
+# Moles of product: 1 g divided by the molar mass of Li3PS4.
+li3ps4 = {"Li": 3, "P": 1, "S": 4}
+assert abs(moles["P"] - total / molar_mass(li3ps4)) < 1e-15
+```
+
+## Na₃PS₄ from 3 Na₂S : 1 P₂S₅
+
+The same reaction with sodium, with the amounts typed as 3 : 1 instead of
+75 : 25. The weighed powders must hold Na : P : S = 3 : 1 : 4.
+
+```{python}
+na2s = {"Na": 2, "S": 1}
+
+masses = precursor_masses([3, 1], [molar_mass(na2s), molar_mass(p2s5)], total)
+print(f"Na2S: {masses[0] * 1e3:.4f} g   P2S5: {masses[1] * 1e3:.4f} g")
+
+moles = element_moles(masses, [na2s, p2s5])
+ratio = {el: n / moles["P"] for el, n in moles.items()}
+print("Na : P : S =", " : ".join(f"{ratio[el]:.6f}" for el in ("Na", "P", "S")))
+
+assert abs(masses.sum() - total) < 1e-15
+assert abs(ratio["Na"] - 3) < 1e-9 and abs(ratio["S"] - 4) < 1e-9
+```
