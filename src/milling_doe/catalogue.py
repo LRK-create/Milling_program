@@ -206,7 +206,7 @@ def parse_catalogue(data: Any) -> Catalogue:
 def load_catalogue() -> Catalogue:
     """Load the catalogue shipped with the package."""
     text = (
-        resources.files("mypackage")
+        resources.files("milling_doe")
         .joinpath("data", CATALOGUE_FILE)
         .read_text(encoding="utf-8")
     )

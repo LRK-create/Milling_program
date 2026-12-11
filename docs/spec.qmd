@@ -93,7 +93,7 @@ attritor) and suppliers may be added later.
 | ball diameter $d$ | m | |
 | number of balls $n$ | – | |
 
-The catalogue is the data file `src/mypackage/data/planetary_mills.json`,
+The catalogue is the data file `src/milling_doe/data/planetary_mills.json`,
 shipped with the package and built from the suppliers' websites (read
 2026-12-11). For each mill it records the model, speed range, number of
 grinding stations, sun-wheel/jar speed ratio, effective sun-wheel diameter and

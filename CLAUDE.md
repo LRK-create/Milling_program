@@ -17,7 +17,7 @@ Priorities: correctness first, then usability, then speed.
 - DOE: Bayesian optimisation with BoTorch (Gaussian process, expected
   improvement) over sun-wheel speed and milling time only. 2 starting
   experiments from a Latin hypercube; zero milling time means zero conversion.
-- Mill/jar catalogue: src/mypackage/data/planetary_mills.json, read by
+- Mill/jar catalogue: src/milling_doe/data/planetary_mills.json, read by
   catalogue.py. Planetary mills from Retsch and Fritsch only, for now. Only
   values read verbatim from a supplier page, each citing that page. Leave out
   anything seen only in a summary, inferred, or remembered.

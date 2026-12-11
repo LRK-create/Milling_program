@@ -10,7 +10,7 @@ The H₂ ground-state energy in the Born–Oppenheimer approximation is
 −1.17447 hartree. In electronvolts that is about −31.96 eV.
 
 ```{python}
-from mypackage.units import hartree_to_ev
+from milling_doe.units import hartree_to_ev
 
 e_h2 = hartree_to_ev(-1.17447)
 print(f"H2 ground-state energy: {e_h2:.3f} eV")
