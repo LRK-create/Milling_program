@@ -10,9 +10,9 @@ the ball-to-powder ratio and jar filling. After each experiment you record the
 milling speed, milling time and conversion, and the program suggests the speed
 and time to try next by Bayesian optimisation.
 
-> **Status: early development.** The spec and the mill and jar catalogue are
-> done. The weighing, ball-to-powder calculations, optimiser and GUI are not
-> written yet.
+> **Status: early development.** The spec, the mill and jar catalogue and the
+> weighing calculation are done. The PubChem lookup, ball-to-powder
+> calculations, project files, optimiser and GUI are not written yet.
 
 ## What it will do
 
