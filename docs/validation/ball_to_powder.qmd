@@ -1,0 +1,112 @@
+---
+title: "Validation: ball-to-powder ratio and jar filling"
+---
+
+`jar_filling` gives the ball-to-powder ratios and the jar filling of a setup,
+and refuses a setup where balls plus powder fill more than 1/3 of the jar (see
+the [spec](../spec.qmd)). This document checks the geometry by an independent
+method, works one setup by hand, and shows where the supplier-recommended ball
+charges sit against the 1/3 limit.
+
+```{python}
+import math
+
+import numpy as np
+
+from milling_doe.ball_to_powder import (
+    MAX_FILLING,
+    OverfilledJarError,
+    ball_volume,
+    jar_filling,
+)
+from milling_doe.catalogue import load_catalogue
+```
+
+## Ball volume by numerical integration
+
+A ball of radius $r$ is a stack of discs of area $\pi (r^2 - z^2)$. Summing
+them numerically must give the closed form $\pi d^3 / 6$ that the code uses.
+
+```{python}
+for d in (0.005, 0.010, 0.020, 0.040):
+    r = d / 2
+    z = np.linspace(-r, r, 200_001)
+    integrated = np.trapezoid(np.pi * (r**2 - z**2), z)
+    closed = ball_volume(1, d)
+    print(f"d = {d * 1e3:4.0f} mm: integrated {integrated * 1e6:.6f} cm³, "
+          f"code {closed * 1e6:.6f} cm³")
+    assert abs(integrated - closed) / closed < 1e-9
+```
+
+## A setup worked by hand
+
+Ten 10 mm zirconia balls (Retsch: 6.05 g/cm³) with 1 g of powder at
+2.0 g/cm³ in a 50 ml jar:
+
+| Quantity | By hand |
+|---|---|
+| ball volume | 10 × π/6 × 1 cm³ = 5.2360 cm³ |
+| ball mass | 5.2360 × 6.05 = 31.678 g |
+| powder volume | 1 / 2.0 = 0.5000 cm³ |
+| gravimetric ratio | 31.678 / 1 = 31.678 |
+| volumetric ratio | 5.2360 / 0.5 = 10.472 |
+| total filling | 5.7360 / 50 = 11.47 % |
+
+```{python}
+result = jar_filling(10, 0.010, 6050, [1e-3], [2000], 50e-6)
+print(f"ball mass {result.ball_mass * 1e3:.3f} g, "
+      f"gravimetric {result.gravimetric_ratio:.3f}, "
+      f"volumetric {result.volumetric_ratio:.3f}, "
+      f"total filling {result.total_filling:.2%}")
+assert abs(result.ball_mass - 31.678e-3) < 1e-6
+assert abs(result.gravimetric_ratio - 31.678) < 1e-3
+assert abs(result.volumetric_ratio - 10.472) < 1e-3
+assert abs(result.total_filling - 0.11472) < 1e-5
+```
+
+## Supplier ball charges against the 1/3 limit
+
+Retsch gives a recommended number of balls for each jar and ball size (the
+minimum per jar). The table shows what fraction of the jar those balls fill on
+their own, before any powder, and how many balls of that size the 1/3 limit
+allows with no powder at all. Where the recommended charge alone exceeds 1/3,
+the program will refuse it.
+
+```{python}
+catalogue = load_catalogue()
+rows = []
+for jar in catalogue.jars:
+    if jar.supplier != "Retsch":
+        continue
+    for charge in jar.ball_charge:
+        n_min = charge.count_range[0]
+        filling = ball_volume(n_min, charge.diameter) / jar.nominal_volume
+        limit = math.floor(
+            MAX_FILLING * jar.nominal_volume / ball_volume(1, charge.diameter)
+        )
+        rows.append((jar.nominal_volume * 1e6, charge.diameter * 1e3, n_min,
+                     filling, limit))
+
+print(f"{'jar ml':>6} {'ball mm':>7} {'balls':>6} {'ball filling':>12} "
+      f"{'1/3 allows':>10}")
+for jar_ml, d_mm, n, filling, limit in rows:
+    flag = "  over 1/3" if filling > MAX_FILLING else ""
+    print(f"{jar_ml:6.0f} {d_mm:7.0f} {n:6d} {filling:12.1%} {limit:10d}{flag}")
+```
+
+## Refused setup and what would fit
+
+Four 20 mm balls in a 50 ml jar take 16.755 cm³, already 33.5 % of the jar,
+so the setup is refused. The largest ball count that fits with 1 g of powder at
+2.0 g/cm³ is ⌊(50/3 − 0.5) / 4.18879⌋ = 3, and no powder fits with four balls.
+
+```{python}
+try:
+    jar_filling(4, 0.020, 6050, [1e-3], [2000], 50e-6)
+except OverfilledJarError as error:
+    print(error)
+    assert error.max_balls == 3
+    assert error.max_powder_mass == 0.0
+else:
+    raise AssertionError("an overfilled jar was accepted")
+```
