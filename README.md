@@ -12,6 +12,32 @@ and time to try next by Bayesian optimisation.
 
 > **Status: first working version.** Everything in the spec is implemented and
 > tested, but the program has not yet been used on real experiments.
+>
+> **Known limits**
+>
+> - **PubChem lookup.** One CAS number often gives several compounds (ions,
+>   hydrates, dimers such as P₄S₁₀ for P₂S₅), so you pick the right one by its
+>   formula. Molar masses are rounded to about four significant figures (Li₂S:
+>   46.0 g/mol), which can shift a 1 g weighing by a few tenths of a
+>   milligram; type the exact value if that matters. Densities are often
+>   missing and must be entered by hand. The window freezes for a moment
+>   while PubChem answers.
+> - **Jar filling.** Balls plus powder may fill at most 1/3 of the jar, counted
+>   as solid volume. This refuses the suppliers' largest batches: Retsch allows
+>   up to 220 ml of sample in a 500 ml jar.
+> - **Catalogue.** Only Retsch and Fritsch planetary mills. Values that could
+>   not be read reliably from the supplier pages are left out, and you enter
+>   them yourself: the sun-wheel diameter of the PM 100 and PULVERISETTE 5/2,
+>   the order numbers of Fritsch's 80 ml classic bowls, and the recommended
+>   counts of balls larger than 10 mm for Fritsch's classic and 7 premium
+>   bowls.
+> - **Optimiser.** It varies only speed and time. It fits all experiments in a
+>   project together, even ones recorded with a different mill, jar or balls.
+>   It has been tested only on a made-up response, where it beat random search
+>   by a modest margin.
+> - **Platforms.** Tested on Apple-silicon Macs and on Linux (in CI). Intel
+>   Macs are supported by the environment but untested; Windows is not
+>   supported.
 
 ## What it does
 
