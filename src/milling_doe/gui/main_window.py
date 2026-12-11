@@ -4,6 +4,7 @@ The window only collects input, calls the calculation modules and shows
 their results. Values are shown in user units and stored in SI.
 """
 
+import re
 from dataclasses import replace
 from datetime import date
 from pathlib import Path
@@ -15,6 +16,7 @@ from PySide6.QtWidgets import (
     QDoubleSpinBox,
     QFileDialog,
     QFormLayout,
+    QGroupBox,
     QHBoxLayout,
     QHeaderView,
     QLabel,
@@ -32,6 +34,7 @@ from PySide6.QtWidgets import (
 
 from milling_doe.ball_to_powder import OverfilledJarError
 from milling_doe.catalogue import Catalogue, Jar, Mill, load_catalogue
+from milling_doe.composition import FormulaError
 from milling_doe.gui.chemical_dialog import ChemicalDialog
 from milling_doe.gui.units import (
     G_PER_CM3,
@@ -237,12 +240,28 @@ class MainWindow(QMainWindow):
         self.weighing_message = QLabel()
         self.weighing_message.setWordWrap(True)
 
+        self.product_formula_label = QLabel()
+        self.product_formula_label.setTextFormat(Qt.TextFormat.RichText)
+        self.product_formula_label.setTextInteractionFlags(
+            Qt.TextInteractionFlag.TextSelectableByMouse
+        )
+        font = self.product_formula_label.font()
+        font.setPointSizeF(font.pointSizeF() * 1.4)
+        self.product_formula_label.setFont(font)
+        self.product_atoms_label = QLabel()
+        self.product_atoms_label.setWordWrap(True)
+        product = QGroupBox("Final Product")
+        product_layout = QVBoxLayout(product)
+        product_layout.addWidget(self.product_formula_label)
+        product_layout.addWidget(self.product_atoms_label)
+
         tab = QWidget()
         layout = QVBoxLayout(tab)
         layout.addLayout(form)
         layout.addWidget(self.chem_table)
         layout.addLayout(buttons)
         layout.addWidget(self.weighing_message)
+        layout.addWidget(product)
         return tab
 
     def _project_fields_edited(self) -> None:
@@ -299,6 +318,29 @@ class MainWindow(QMainWindow):
                     item.setFlags(item.flags() & ~_EDITABLE)
                 self.chem_table.setItem(row, col, item)
         self._loading = False
+        self._show_product()
+
+    def _show_product(self) -> None:
+        if not self.project.chemicals:
+            self.product_formula_label.setText("—")
+            self.product_atoms_label.setText("Add the precursors.")
+            return
+        try:
+            c = self.project.composition()
+        except ValueError as error:  # FormulaError, or a bad amount
+            self.product_formula_label.setText("—")
+            reason = str(error)
+            if isinstance(error, FormulaError):
+                reason = f"Cannot work out the product: {reason}"
+            self.product_atoms_label.setText(reason[:1].upper() + reason[1:] + ".")
+            return
+        self.product_formula_label.setText(_subscripts(c.formula))
+        atoms = ", ".join(
+            f"{el} {_pct(fraction)}" for el, fraction in c.atom_fractions.items()
+        )
+        self.product_atoms_label.setText(
+            f"Atoms: {atoms}. Assumes every precursor atom ends up in the product."
+        )
 
     def _chemical_cell_edited(self, item: QTableWidgetItem) -> None:
         if self._loading:
@@ -706,6 +748,12 @@ def _parse(text: str) -> float:
     if not ok:
         raise ValueError(f"{text!r} is not a number")
     return value
+
+
+def _subscripts(formula: str) -> str:
+    """Rich text with the counts in a formula as subscripts: Li<sub>3</sub>PS…"""
+    counts = re.sub(r"(\d+(?:\.\d+)?)", r"<sub>\1</sub>", formula)
+    return counts.replace(".", QLocale().decimalPoint())
 
 
 def _label(material: str) -> str:
