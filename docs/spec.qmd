@@ -90,6 +90,30 @@ The composition is always given in mole fractions. The user may type any
 positive amounts (e.g. 75 : 25 or 3 : 1), and the program normalises them so
 that $\sum_i x_i = 1$. The masses must add up to $m_\text{tot}$.
 
+### Final product composition
+
+The program shows the composition of the product, assuming every atom of the
+weighed precursors ends up in it (nothing evaporates or is lost to the jar).
+With $c_{ie}$ the number of atoms of element $e$ in the formula of chemical
+$i$, the amount of $e$ per mole of precursor mixture is
+
+$$
+n_e = \sum_i x_i\, c_{ie}.
+$$
+
+It is shown as a formula, $n_e$ scaled to the smallest whole numbers (e.g.
+75 Li₂S : 25 P₂S₅ gives Li₃PS₄; 70 : 30 gives Li₇P₃S₁₁), and as the atom
+fraction of each element, $n_e / \sum_k n_k$. If no factor up to 100 gives
+whole numbers, the counts are shown with three decimals, scaled so the
+smallest is 1. Elements are written from the least to the most
+electronegative (Pauling scale), as inorganic formulas usually are.
+
+Formulas are read from the chemicals' formula text: element symbols with
+counts (decimal counts allowed), groups in round or square brackets, and
+adducts joined by "·" or "*" ("CuSO4·5H2O"). A charged formula (an ion,
+e.g. PubChem's "HLi2S+") gives no product composition, and the program says
+why.
+
 ### Milling setup
 
 The user picks a mill and jar from a catalogue, or enters a custom one. For
@@ -222,8 +246,9 @@ The window has three tabs:
 
 - **Chemicals**: project name, final batch mass, longest milling time to try,
   and the chemicals with their molar mass, density, relative molar amount and
-  the mass to weigh. "Add Chemical…" looks up a CAS number and lists the
-  PubChem matches.
+  the mass to weigh, and below them the final product's formula and atom
+  fractions. "Add Chemical…" looks up a CAS number and lists the PubChem
+  matches.
 - **Milling Setup**: mill and jar from the catalogue (or custom), jar and ball
   material, ball density, diameter and count, the supplier's recommended ball
   count, and the ball mass, ball-to-powder ratios and jar filling, or why the

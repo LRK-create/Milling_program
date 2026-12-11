@@ -15,6 +15,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from milling_doe.ball_to_powder import JarFilling, jar_filling
+from milling_doe.composition import ProductComposition, product_composition
 from milling_doe.weighing import precursor_masses
 
 FORMAT_VERSION = 1
@@ -105,6 +106,17 @@ class Project:
             [c.amount for c in self.chemicals],
             [c.molar_mass for c in self.chemicals],
             self.final_mass,
+        )
+
+    def composition(self) -> ProductComposition:
+        """Composition of the product made from the chemicals.
+
+        Raises FormulaError if a formula cannot be read.
+        """
+        if not self.chemicals:
+            raise ProjectError("add at least one chemical")
+        return product_composition(
+            [c.formula for c in self.chemicals], [c.amount for c in self.chemicals]
         )
 
     def filling(self) -> JarFilling:

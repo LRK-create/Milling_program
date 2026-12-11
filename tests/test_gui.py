@@ -1,6 +1,7 @@
 """Tests for the desktop GUI, driven off screen with pytest-qt. PubChem
 answers come from recorded responses."""
 
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -61,6 +62,27 @@ def test_weighing_shows_masses_in_grams(window: MainWindow) -> None:
     weigh = [cell(window, r, 6).text() for r in range(2)]
     assert weigh == ["0.3828", "0.6172"]
     assert window.isWindowModified()
+
+
+def test_final_product_composition_is_shown(window: MainWindow) -> None:
+    assert window.product_atoms_label.text() == "Add the precursors."
+    window.add_chemical(LI2S)
+    window.add_chemical(P2S5)
+    assert window.product_formula_label.text() == "Li<sub>3</sub>PS<sub>4</sub>"
+    assert window.product_atoms_label.text().startswith(
+        "Atoms: Li 37.5 %, P 12.5 %, S 50.0 %."
+    )
+    cell(window, 0, 5).setText("70")
+    cell(window, 1, 5).setText("30")
+    assert window.product_formula_label.text() == (
+        "Li<sub>7</sub>P<sub>3</sub>S<sub>11</sub>"
+    )
+
+
+def test_an_ion_gives_no_product(window: MainWindow) -> None:
+    window.add_chemical(replace(LI2S, formula="HLi2S+"))
+    assert window.product_formula_label.text() == "—"
+    assert "is an ion" in window.product_atoms_label.text()
 
 
 def test_editing_an_amount_recomputes_the_masses(window: MainWindow) -> None:

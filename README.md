@@ -47,7 +47,8 @@ and time to try next by Bayesian optimisation.
   PubChem often has several compounds for one CAS number, so you pick the
   right one by its formula.
 - **Weighing**: the mass of each precursor from the target composition in mole
-  fractions and the final batch mass.
+  fractions and the final batch mass, and the formula and atom fractions of
+  the final product.
 - **Milling setup**: planetary mills and jars from Retsch and Fritsch, with ball
   material, diameter and count. Gives the gravimetric and volumetric
   ball-to-powder ratio, and refuses a setup where balls plus powder fill more

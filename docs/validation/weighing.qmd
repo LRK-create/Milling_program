@@ -15,7 +15,7 @@ import numpy as np
 
 from milling_doe.weighing import precursor_masses
 
-ATOMIC_MASS = {"Li": 6.94, "Na": 22.990, "P": 30.974, "S": 32.06}  # g/mol
+ATOMIC_MASS = {"Li": 6.94, "Na": 22.990, "P": 30.974, "S": 32.06, "Cl": 35.45}  # g/mol
 
 
 def molar_mass(formula: dict[str, int]) -> float:
@@ -78,4 +78,37 @@ print("Na : P : S =", " : ".join(f"{ratio[el]:.6f}" for el in ("Na", "P", "S")))
 
 assert abs(masses.sum() - total) < 1e-15
 assert abs(ratio["Na"] - 3) < 1e-9 and abs(ratio["S"] - 4) < 1e-9
+```
+
+## Product composition
+
+`product_composition` gives the product's formula and atom fractions from the
+precursor formulas and molar amounts. It is checked against the element moles
+counted above from the weighed masses, which must be in the same ratio, and
+against product formulas from the literature: Li₇P₃S₁₁ from 70 Li₂S : 30 P₂S₅
+and the argyrodite Li₆PS₅Cl from 5 Li₂S : 1 P₂S₅ : 2 LiCl.
+
+```{python}
+from milling_doe.composition import product_composition
+
+licl = {"Li": 1, "Cl": 1}
+cases = [
+    ("Li2S P2S5", [li2s, p2s5], [75, 25], "Li3PS4"),
+    ("Na2S P2S5", [na2s, p2s5], [3, 1], "Na3PS4"),
+    ("Li2S P2S5", [li2s, p2s5], [70, 30], "Li7P3S11"),
+    ("Li2S P2S5 LiCl", [li2s, p2s5, licl], [5, 1, 2], "Li6PS5Cl"),
+]
+print(f"{'precursors':16} {'amounts':10} {'product':10} atom fractions")
+for names, formulas, amounts, expected in cases:
+    c = product_composition(names.split(), amounts)
+    fractions = ", ".join(f"{el} {f:.4f}" for el, f in c.atom_fractions.items())
+    print(f"{names:16} {':'.join(map(str, amounts)):10} {c.formula:10} {fractions}")
+    assert c.formula == expected
+
+    # Independent check: atoms counted in the weighed powders.
+    masses = precursor_masses(amounts, [molar_mass(f) for f in formulas], total)
+    moles = element_moles(masses, formulas)
+    counted = sum(moles.values())
+    for el, fraction in c.atom_fractions.items():
+        assert abs(fraction - moles[el] / counted) < 1e-12
 ```
