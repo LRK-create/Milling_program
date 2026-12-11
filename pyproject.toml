@@ -4,10 +4,10 @@ version = "0.1.0"
 description = "Plan ball-milling experiments and optimise milling speed and time by Bayesian optimisation."
 readme = "README.md"
 requires-python = ">= 3.12"
-dependencies = ["numpy"]
+dependencies = ["numpy", "botorch", "pyside6"]
 
 [dependency-groups]
-dev = ["pytest", "hypothesis", "ruff", "mypy"]
+dev = ["pytest", "hypothesis", "ruff", "mypy", "pytest-qt>=4.5.0,<5"]
 
 [build-system]
 requires = ["uv_build>=0.8,<0.10"]
@@ -30,6 +30,8 @@ nbformat = "*"
 nbclient = "*"
 pyyaml = "*"
 matplotlib = "*"
+botorch = ">=0.18.1,<0.19"
+pyside6 = ">=6.11.1,<7"
 
 [tool.pixi.pypi-dependencies]
 milling-doe = { path = ".", editable = true }
