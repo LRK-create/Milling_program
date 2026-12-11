@@ -6,11 +6,14 @@ import re
 from pathlib import Path
 
 import pytest
+from PySide6.QtCore import QLocale
 
 from milling_doe.pubchem import Fetch
 
-# Qt widgets in tests render off screen, so they run without a display (CI).
+# Qt widgets in tests render off screen, so they run without a display (CI),
+# and use a fixed number format, so tests pass whatever the machine's locale.
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+QLocale.setDefault(QLocale.c())
 
 RECORDED = Path(__file__).parent / "data" / "pubchem"
 
