@@ -65,6 +65,10 @@ description = "Everything that must pass before a change is done"
 cmd = "python -m milling_doe.gui"
 description = "Start the desktop app"
 
+[tool.pixi.tasks.install-app]
+cmd = "python -m milling_doe.gui.mac_launcher"
+description = "Create Milling DOE.app in ~/Applications (macOS)"
+
 [tool.pixi.tasks.docs]
 cmd = "quarto render docs"
 description = "Render docs/, running every validation document"

@@ -265,7 +265,10 @@ The window has three tabs:
   suggestion comes from, evaluated on a 41 × 41 grid.
 
 Start it with `pixi run app`, or `python -m milling_doe.gui`, optionally with a
-project file to open.
+project file to open. On macOS, `pixi run install-app` creates
+"Milling DOE.app" in ~/Applications, which starts the app without a terminal:
+it runs `pixi run app` in the project folder, with its output in
+~/Library/Logs/Milling DOE.log.
 
 The File menu has New, Open…, Open Recent, Save and Save As…. Open Recent lists
 the last 10 projects opened or saved, newest first, and has a Clear Menu item.

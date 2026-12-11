@@ -102,11 +102,25 @@ read reliably is left out, and the program asks you for it when it needs it.
 
    To open a saved project straight away: `pixi run app path/to/project.json`.
 
+4. On a Mac, to start it like any other app, without a terminal:
+
+   ```bash
+   pixi run install-app
+   ```
+
+   This creates **Milling DOE.app** in `~/Applications`. Open it from Finder,
+   Launchpad, Spotlight or the Dock (drag it there to keep it). It runs the
+   code in this folder, so it picks up updates by itself; if you move the
+   folder, run `pixi run install-app` again. Its output, including any errors,
+   goes to `~/Library/Logs/Milling DOE.log`. To remove it, delete
+   `~/Applications/Milling DOE.app`.
+
 ## Development
 
 | Command | What it does |
 |---|---|
 | `pixi run app` | Starts the desktop app |
+| `pixi run install-app` | Creates Milling DOE.app in ~/Applications (macOS) |
 | `pixi run test` | Runs the tests ([pytest](https://docs.pytest.org) + [hypothesis](https://hypothesis.readthedocs.io)) |
 | `pixi run lint` | Checks for common mistakes and formatting ([ruff](https://docs.astral.sh/ruff)) |
 | `pixi run format` | Fixes what ruff can fix, and formats the code |
